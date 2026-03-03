@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotusDAO — Plan Maestro Integral</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06090f;
+  --s1: #0a0f1a;
+  --s2: #0e1525;
+  --s3: #131d2e;
+  --border: rgba(255,255,255,0.06);
+  --b2: rgba(255,255,255,0.1);
+  --c1: #00e5ff;    /* cyan */
+  --c2: #ff6b35;    /* orange */
+  --c3: #39d353;    /* green */
+  --c4: #a855f7;    /* purple */
+  --c5: #fbbf24;    /* amber */
+  --c6: #f43f5e;    /* red */
+  --text: #d4dce8;
+  --muted: #4a5568;
+  --light: #8899aa;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── TOPBAR ───────────────────────────────── */
+.topbar {
+  position: fixed; top:0; left:0; right:0;
+  height: 56px;
+  background: rgba(6,9,15,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 24px;
+  z-index: 200;
+  gap: 0;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: var(--c1);
+  margin-right: 32px;
+  white-space: nowrap;
+}
+
+.logo span { color: rgba(0,229,255,0.4); }
+
+.nav-tabs {
+  display: flex; gap: 2px; flex: 1; overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display:none; }
+
+.tab {
+  padding: 8px 18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.tab:hover { color: var(--light); background: var(--s2); }
+
+.tab.active { color: var(--c1); background: rgba(0,229,255,0.08); border-color: rgba(0,229,255,0.2); }
+
+.phase-pill {
+  margin-left: auto;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(0,229,255,0.1);
+  border: 1px solid rgba(0,229,255,0.25);
+  color: var(--c1);
+  white-space: nowrap;
+}
+
+/* ─── PAGES ───────────────────────────────── */
+.page { display:none; padding: 76px 28px 40px; min-height:100vh; }
+.page.active { display:block; }
+
+/* ─── SECTION TITLE ───────────────────────── */
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.sec-sub {
+  font-size: 14px;
+  color: var(--light);
+  font-weight: 300;
+  margin-bottom: 32px;
+  letter-spacing: 0.5px;
+}
+
+/* ─── CARD ─────────────────────────────────── */
+.card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-accent {
+  position: absolute; top:0; left:0; right:0; height: 2px;
+}
+
+.card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 16px;
+}
+
+/* ─── GRIDS ────────────────────────────────── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.g-wide { display:grid; grid-template-columns:1.6fr 1fr; gap:16px; }
+
+@media(max-width:1100px) { .g4{grid-template-columns:1fr 1fr;} .g-wide{grid-template-columns:1fr;} }
+@media(max-width:800px) { .g2,.g3{grid-template-columns:1fr;} }
+
+/* ─── KPI ──────────────────────────────────── */
+.kpi {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.kpi:hover { transform: translateY(-3px); }
+
+.kpi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, var(--kpi-color, rgba(0,229,255,0.05)) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.kpi-lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.kpi-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.kpi-desc { font-size: 12px; color: var(--light); }
+.kpi-up { color: var(--c3); }
+.kpi-warn { color: var(--c5); }
+
+/* ─── TABLE ─────────────────────────────────── */
+.tbl { width:100%; border-collapse:collapse; }
+.tbl th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.tbl td { padding: 11px 0; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl .r { text-align:right; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; }
+.tbl .pos { color: var(--c3); }
+.tbl .neg { color: var(--c6); }
+.tbl .total-row td { font-weight: 600; font-size: 15px; }
+.tbl .highlight-row { background: rgba(0,229,255,0.04); }
+
+/* ─── BADGE ─────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ─── FUNNEL ────────────────────────────────── */
+.funnel-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+}
+.funnel-lbl {
+  font-size: 12px; color: var(--light);
+  width: 140px; text-align: right; flex-shrink: 0;
+  font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+}
+.funnel-track {
+  flex: 1; height: 32px; background: var(--s3);
+  border-radius: 6px; overflow: hidden;
+}
+.funnel-fill {
+  height: 100%; border-radius: 6px;
+  display: flex; align-items: center; padding: 0 12px;
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+  font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.funnel-n { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; width: 36px; text-align: right; color: var(--light); }
+
+/* ─── TIMELINE ──────────────────────────────── */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(180deg, var(--c1), var(--c4), var(--c3));
+}
+
+.tl-item { position: relative; margin-bottom: 28px; }
+.tl-dot {
+  position: absolute; left: -28px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--s1);
+}
+.tl-phase {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.tl-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px; line-height: 1; margin-bottom: 6px;
+}
+.tl-body { font-size: 13px; color: var(--light); line-height: 1.6; }
+.tl-tags { display:flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ─── PROGRESS RING ─────────────────────────── */
+.ring-wrap { position: relative; display: inline-block; }
+svg.ring { transform: rotate(-90deg); display: block; }
+.ring-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 1px;
+}
+.ring-sub { font-size: 9px; color: var(--light); letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+
+/* ─── SCALE ROWS ────────────────────────────── */
+.scale-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 18px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--s2); margin-bottom: 10px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.scale-item:hover { border-color: rgba(0,229,255,0.2); background: var(--s3); }
+.scale-item.now { border-color: rgba(0,229,255,0.35); background: rgba(0,229,255,0.04); }
+
+.scale-n {
+  font-family: 'Bebas Neue', sans-serif; font-size: 36px;
+  color: var(--c1); min-width: 44px; line-height: 1;
+}
+.scale-info { flex: 1; }
+.scale-info .si-lbl { font-size: 11px; color: var(--light); margin-bottom: 3px; }
+.scale-info .si-val { font-size: 16px; font-weight: 500; }
+.scale-right { text-align: right; }
+.scale-mrr { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; color: var(--c3); }
+.scale-mrr-lbl { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+/* ─── EXEC CARDS ────────────────────────────── */
+.exec-card {
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  border-top: 3px solid;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.exec-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.exec-role {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 2px; line-height: 1; margin-bottom: 4px;
+}
+.exec-mission {
+  font-size: 12px; color: var(--c1); letter-spacing: 1.5px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.exec-list { font-size: 13px; color: var(--light); line-height: 1.8; }
+.exec-kpi { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.exec-kpi-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-family: 'Barlow Condensed', sans-serif; }
+.exec-kpi-list { font-size: 12px; color: var(--light); }
+
+/* ─── RISK CARDS ─────────────────────────────── */
+.risk-card {
+  background: var(--s2); border-radius: 10px; padding: 18px;
+  border: 1px solid var(--border); border-left: 3px solid;
+}
+.risk-title { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+.risk-mit { font-size: 13px; color: var(--light); }
+.risk-mit span { color: var(--c3); font-weight: 500; }
+
+/* ─── PRINCIPLE ─────────────────────────────── */
+.principle {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.principle:last-child { border-bottom: none; }
+.p-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+  color: rgba(0,229,255,0.3); min-width: 36px; line-height: 1;
+}
+.p-body { font-size: 14px; line-height: 1.6; }
+.p-body strong { color: white; }
+
+/* ─── FRACTAL TREE ───────────────────────────── */
+.fractal-row {
+  display: flex; align-items: center; gap: 0; margin-bottom: 16px;
+}
+.fractal-box {
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 16px; text-align: center;
+  min-width: 80px;
+}
+.fb-n { font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1; }
+.fb-l { font-size: 10px; color: var(--light); letter-spacing: 1px; text-transform: uppercase; font-family: 'Barlow Condensed', sans-serif; }
+.fractal-arrow { font-size: 20px; color: var(--c1); margin: 0 12px; opacity: 0.5; }
+
+/* ─── CITY CARD ──────────────────────────────── */
+.city-card {
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+  transition: border-color 0.2s;
+}
+.city-card:hover { border-color: var(--b2); }
+.city-flag { font-size: 28px; }
+.city-info { flex: 1; }
+.city-name { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.city-detail { font-size: 12px; color: var(--light); margin-top: 2px; }
+.city-phase { text-align: right; }
+
+/* ─── MRR CHART ──────────────────────────────── */
+.bar-chart { display:flex; align-items:flex-end; gap: 6px; height: 100px; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+.bar-fill { width:100%; border-radius:5px 5px 0 0; min-height:4px; transition: height 0.8s ease; }
+.bar-lbl { font-size: 9px; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.5px; }
+.bar-val { font-size: 9px; color: var(--light); font-family: 'Barlow Condensed', sans-serif; }
+
+/* ─── DIVIDER ────────────────────────────────── */
+.div-line { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+/* ─── FOUNDER PATH ───────────────────────────── */
+.founder-step {
+  display: flex; gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.founder-step:last-child { border-bottom: none; }
+.fs-year {
+  font-family: 'Bebas Neue', sans-serif; font-size: 32px;
+  color: var(--c4); min-width: 70px; line-height: 1;
+}
+.fs-role { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; color: white; margin-bottom: 4px; }
+.fs-desc { font-size: 13px; color: var(--light); line-height: 1.6; }
+
+/* ─── ALERT BANNER ───────────────────────────── */
+.alert {
+  background: rgba(251,191,36,0.06);
+  border: 1px solid rgba(251,191,36,0.2);
+  border-radius: 10px; padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px; font-size: 13px;
+}
+.alert-icon { font-size: 18px; }
+.alert-text { color: var(--c5); }
+.alert-text strong { font-weight: 600; }
+
+/* ─── ORG TREE ───────────────────────────────── */
+.org-level { text-align: center; margin-bottom: 8px; }
+.org-box {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 16px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  margin: 0 4px;
+}
+.org-line {
+  display: flex; justify-content: center;
+  margin: 0 0 0;
+}
+.org-connector {
+  width: 2px; height: 16px; background: var(--border); margin: 0 auto;
+}
+.org-row-line {
+  height: 2px; background: var(--border);
+  margin: 0 10%;
+}
+
+/* ─── GOLD RULES ─────────────────────────────── */
+.gold-rule {
+  display: flex; gap: 14px; align-items: center;
+  padding: 12px 16px;
+  background: var(--s2); border-radius: 8px;
+  border: 1px solid var(--border); margin-bottom: 8px;
+}
+.gr-icon { font-size: 20px; min-width: 28px; text-align: center; }
+.gr-text { font-size: 14px; }
+
+/* ─── ANIMS ──────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.page.active .card,
+.page.active .kpi,
+.page.active .exec-card,
+.page.active .scale-item,
+.page.active .city-card {
+  animation: fadeUp 0.4s ease both;
+}
+
+.page.active .kpi:nth-child(1) { animation-delay:0.05s; }
+.page.active .kpi:nth-child(2) { animation-delay:0.1s; }
+.page.active .kpi:nth-child(3) { animation-delay:0.15s; }
+.page.active .kpi:nth-child(4) { animation-delay:0.2s; }
+
+/* scrollbar */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: var(--s1); }
+::-webkit-scrollbar-thumb { background: var(--s3); border-radius:4px; }
+
+.mb16 { margin-bottom:16px; }
+.mb24 { margin-bottom:24px; }
+.mt16 { margin-top:16px; }
+.mt24 { margin-top:24px; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topbar">
+  <div class="logo">Motus<span>DAO</span></div>
+  <div class="nav-tabs">
+    <div class="tab active" onclick="show('overview')">Overview</div>
+    <div class="tab" onclick="show('estructura')">Estructura</div>
+    <div class="tab" onclick="show('finanzas')">Finanzas</div>
+    <div class="tab" onclick="show('expansion')">Expansión</div>
+    <div class="tab" onclick="show('ejecutivos')">C-Suite</div>
+    <div class="tab" onclick="show('cultura')">Cultura</div>
+    <div class="tab" onclick="show('riesgos')">Riesgos</div>
+    <div class="tab" onclick="show('fundador')">Fundador</div>
+    <div class="tab" onclick="show('roadmap')">Roadmap</div>
+    <div class="tab" onclick="show('checklists')">Checklists</div>
+  </div>
+  <div class="phase-pill">Fase 1 — CDMX</div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: OVERVIEW
+════════════════════════════════════════════════ -->
+<div id="p-overview" class="page active">
+  <div class="sec-title">Plan Maestro Integral</div>
+  <div class="sec-sub">MotusDAO · Federación Clínica Digital Celular · CDMX → LATAM → Global</div>
+
+  <div class="alert">
+    <span class="alert-icon">⬡</span>
+    <span class="alert-text"><strong>Año 1 — Fase activa:</strong> Consolidación Célula CDMX · 8/15 líderes certificados · Mes 6 de 12</span>
+  </div>
+
+  <!-- KPIs -->
+  <div class="g4 mb24">
+    <div class="kpi" style="--kpi-color:rgba(0,229,255,0.06)">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),transparent)"></div>
+      <div class="kpi-lbl">Ingreso / Célula</div>
+      <div class="kpi-val" style="color:var(--c1)">$408K</div>
+      <div class="kpi-desc">MXN por ciclo activo</div>
+    </div>
+    <div class="kpi" style="--kpi-color:rgba(57,211,83,0.06)">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),transparent)"></div>
+      <div class="kpi-lbl">MRR Membresía</div>
+      <div class="kpi-val" style="color:var(--c3)">$27K</div>
+      <div class="kpi-desc kpi-up">45 miembros activos</div>
+    </div>
+    <div class="kpi" style="--kpi-color:rgba(168,85,247,0.06)">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),transparent)"></div>
+      <div class="kpi-lbl">Líderes Cert.</div>
+      <div class="kpi-val" style="color:var(--c4)">8/15</div>
+      <div class="kpi-desc kpi-warn">53% objetivo Año 1</div>
+    </div>
+    <div class="kpi" style="--kpi-color:rgba(251,191,36,0.06)">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c5),transparent)"></div>
+      <div class="kpi-lbl">Fondo Reserva</div>
+      <div class="kpi-val" style="color:var(--c5)">$490K</div>
+      <div class="kpi-desc kpi-up">6 meses cobertura</div>
+    </div>
+  </div>
+
+  <div class="g-wide">
+    <!-- Identity -->
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c4))"></div>
+      <h3>Identidad Estratégica</h3>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--c1);margin-bottom:16px;">Federación Clínica Digital Celular</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--s2);border-radius:8px;">
+          <span style="color:var(--c6);font-size:16px;">✗</span>
+          <span style="font-size:13px;color:var(--light);">Academia · Comunidad informal · Startup de cursos · Membresía social</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;padding:10px;background:rgba(0,229,255,0.05);border-radius:8px;border:1px solid rgba(0,229,255,0.15);">
+          <span style="color:var(--c3);font-size:16px;">✓</span>
+          <span style="font-size:13px;color:var(--text);">Infraestructura clínica replicable con estándar común</span>
+        </div>
+      </div>
+
+      <div class="div-line"></div>
+      <h3>Principios No Negociables</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="gold-rule"><span class="gr-icon">⬡</span><span class="gr-text">El funnel no se salta</span></div>
+        <div class="gold-rule"><span class="gr-icon">◈</span><span class="gr-text">El liderazgo se gana</span></div>
+        <div class="gold-rule"><span class="gr-icon">△</span><span class="gr-text">Cultura antes que velocidad</span></div>
+        <div class="gold-rule"><span class="gr-icon">◎</span><span class="gr-text">Paciente primero</span></div>
+        <div class="gold-rule"><span class="gr-icon">◇</span><span class="gr-text">No célula sin líderes cert.</span></div>
+        <div class="gold-rule"><span class="gr-icon">▲</span><span class="gr-text">Estándar antes de expansión</span></div>
+      </div>
+    </div>
+
+    <!-- Right col -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <!-- 5yr projection -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),transparent)"></div>
+        <h3>Proyección 5 Años — Conservadora</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;">
+          <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c1);line-height:1;">15</div>
+            <div style="font-size:11px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Células Activas</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c3);line-height:1;">675</div>
+            <div style="font-size:11px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Miembros Selectos</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--c4);line-height:1;">$75M</div>
+            <div style="font-size:11px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">MXN Anual</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c5);line-height:1;">2,250</div>
+            <div style="font-size:11px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Alumnos Activos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core strategy -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c2),transparent)"></div>
+        <h3>Triple Estrategia</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:10px 14px;background:var(--s2);border-radius:8px;border-left:3px solid var(--c3);">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--c3);">01 — DENSIDAD ANTES QUE EXPANSIÓN</div>
+            <div style="font-size:12px;color:var(--light);margin-top:4px;">CDMX sólida primero. Luego 1 ciudad por país.</div>
+          </div>
+          <div style="padding:10px 14px;background:var(--s2);border-radius:8px;border-left:3px solid var(--c1);">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--c1);">02 — FRACTAL INTERNO</div>
+            <div style="font-size:12px;color:var(--light);margin-top:4px;">Cada líder forma 1 líder/año. Crecimiento sin publicidad.</div>
+          </div>
+          <div style="padding:10px 14px;background:var(--s2);border-radius:8px;border-left:3px solid var(--c4);">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--c4);">03 — INFRAESTRUCTURA CLÍNICA</div>
+            <div style="font-size:12px;color:var(--light);margin-top:4px;">No vendes cursos. Vendes estándar, verificación, liderazgo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: ESTRUCTURA
+════════════════════════════════════════════════ -->
+<div id="p-estructura" class="page">
+  <div class="sec-title">Estructura Celular</div>
+  <div class="sec-sub">Modelo federado fractal · 1 Célula = unidad replicable</div>
+
+  <div class="g-wide">
+    <!-- Funnel -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c4))"></div>
+        <h3>Funnel Obligatorio — No Se Salta</h3>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Inscritos potenciales</div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:100%;background:linear-gradient(90deg,#0f3460,#1a6398);">225 potenciales</div></div>
+          <div class="funnel-n" style="color:var(--c1);">225</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Alumnos activos</div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:66.6%;background:linear-gradient(90deg,#0d3b5e,#1565b8);">150 activos</div></div>
+          <div class="funnel-n">150</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Certificados</div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:40%;background:linear-gradient(90deg,#2e0a6e,#7c3aed);">90 cert.</div></div>
+          <div class="funnel-n">90</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Grupo Selecto</div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:20%;background:linear-gradient(90deg,#064e3b,#059669);">45</div></div>
+          <div class="funnel-n" style="color:var(--c3);">45</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Líderes activos</div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:6.7%;background:linear-gradient(90deg,#78350f,#d97706);">15</div></div>
+          <div class="funnel-n" style="color:var(--c5);">15</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Nuevos líderes</div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:3.5%;background:linear-gradient(90deg,#7f1d1d,#ef4444);">8</div></div>
+          <div class="funnel-n" style="color:var(--c6);">8</div>
+        </div>
+        <div style="margin-top:12px;padding:10px 14px;background:rgba(255,107,53,0.06);border-radius:8px;border:1px solid rgba(255,107,53,0.2);font-size:12px;color:var(--c2);">
+          ⚠ Faltan 7 líderes para completar Fase 1. La Fase 2 (Buenos Aires) no se activa antes.
+        </div>
+      </div>
+
+      <!-- Micro-nodos -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),transparent)"></div>
+        <h3>Subdivisión — 3 Micro-Nodos</h3>
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1;padding:14px;background:var(--s2);border-radius:8px;text-align:center;border:1px solid var(--border);">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--c1);line-height:1;">NODO A</div>
+            <div style="font-size:12px;color:var(--light);margin-top:6px;">5 líderes<br>~50 alumnos</div>
+          </div>
+          <div style="flex:1;padding:14px;background:var(--s2);border-radius:8px;text-align:center;border:1px solid var(--border);">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--c4);line-height:1;">NODO B</div>
+            <div style="font-size:12px;color:var(--light);margin-top:6px;">5 líderes<br>~50 alumnos</div>
+          </div>
+          <div style="flex:1;padding:14px;background:var(--s2);border-radius:8px;text-align:center;border:1px solid var(--border);">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--c3);line-height:1;">NODO C</div>
+            <div style="font-size:12px;color:var(--light);margin-top:6px;">5 líderes<br>~50 alumnos</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--light);margin-top:12px;padding:10px;background:var(--s2);border-radius:8px;">
+          Cada nodo: calendario propio · responsable operativo · reporte al Consejo Celular
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Niveles + Fractal -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Niveles -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c5),transparent)"></div>
+        <h3>Niveles Internos</h3>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="padding:10px 14px;background:rgba(244,63,94,0.08);border-radius:8px;border:1px solid rgba(244,63,94,0.2);display:flex;gap:10px;align-items:center;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--c6);">N5</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;">Consejo Celular</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--light);">Gobierno</span>
+          </div>
+          <div style="padding:10px 14px;background:rgba(251,191,36,0.06);border-radius:8px;border:1px solid rgba(251,191,36,0.15);display:flex;gap:10px;align-items:center;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--c5);">N4</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;">Líderes de Célula</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--light);">15 personas</span>
+          </div>
+          <div style="padding:10px 14px;background:rgba(0,229,255,0.05);border-radius:8px;border:1px solid rgba(0,229,255,0.12);display:flex;gap:10px;align-items:center;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--c1);">N3</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;">Grupo Selecto</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--light);">45 miembros</span>
+          </div>
+          <div style="padding:10px 14px;background:rgba(168,85,247,0.05);border-radius:8px;border:1px solid rgba(168,85,247,0.12);display:flex;gap:10px;align-items:center;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--c4);">N2</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;">Certificados</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--light);">90 personas</span>
+          </div>
+          <div style="padding:10px 14px;background:var(--s2);border-radius:8px;border:1px solid var(--border);display:flex;gap:10px;align-items:center;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--light);">N1</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;">Alumnos / Colegas</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--light);">150 activos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fractal -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),var(--c1))"></div>
+        <h3>Motor Fractal</h3>
+        <div style="font-size:12px;color:var(--light);margin-bottom:14px;">Cada líder forma 1 nuevo líder cada 12 meses</div>
+        <div class="fractal-row">
+          <div class="fractal-box"><div class="fb-n" style="color:var(--c1);">15</div><div class="fb-l">Año 1</div></div>
+          <div class="fractal-arrow">→</div>
+          <div class="fractal-box"><div class="fb-n" style="color:var(--c3);">30</div><div class="fb-l">Año 2</div></div>
+          <div class="fractal-arrow">→</div>
+          <div class="fractal-box"><div class="fb-n" style="color:var(--c4);">60</div><div class="fb-l">Año 3</div></div>
+          <div class="fractal-arrow">→</div>
+          <div class="fractal-box"><div class="fb-n" style="color:var(--c5);">120</div><div class="fb-l">Año 4</div></div>
+        </div>
+        <div style="margin-top:10px;padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);">
+          Cada 15 líderes nuevos = <span style="color:white;font-weight:500;">1 nueva célula</span> · Sin publicidad masiva
+        </div>
+      </div>
+
+      <!-- Grupo Selecto -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c2),transparent)"></div>
+        <h3>Grupo Selecto — Requisitos</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:12px;color:var(--light);">✓ Certificado activo</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:12px;color:var(--light);">✓ 4–6 cert. debajo</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:12px;color:var(--light);">✓ Membresía activa</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:12px;color:var(--light);">✓ Manual PSM firmado</div>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--light);border-top:1px solid var(--border);padding-top:10px;">
+          Beneficios: recepción usuarios · investigación · verificación clínica · liderazgo · derecho a abrir célula futura
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: FINANZAS
+════════════════════════════════════════════════ -->
+<div id="p-finanzas" class="page">
+  <div class="sec-title">Arquitectura Financiera</div>
+  <div class="sec-sub">Estado de Resultados · Distribución · Escalamiento · Reservas</div>
+
+  <div class="g-wide mb24">
+    <!-- P&L -->
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),var(--c1))"></div>
+      <h3>Estado de Resultados — 1 Célula (Mensual)</h3>
+      <table class="tbl">
+        <thead><tr><th>Concepto</th><th class="r">Monto MXN</th></tr></thead>
+        <tbody>
+          <tr><td>Cursos · 150 × $2,300</td><td class="r pos">$345,000</td></tr>
+          <tr><td>Certificaciones · 90 × $400</td><td class="r pos">$36,000</td></tr>
+          <tr><td>Membresía MRR · 45 × $600</td><td class="r pos">$27,000</td></tr>
+          <tr class="total-row highlight-row"><td><strong>Total Ingresos</strong></td><td class="r" style="color:var(--c1);font-size:17px;"><strong>$408,000</strong></td></tr>
+          <tr><td style="color:var(--muted);font-size:11px;padding-top:14px;" colspan="2">── EGRESOS ──</td></tr>
+          <tr><td>Incentivos líderes</td><td class="r neg">−$122,400</td></tr>
+          <tr><td>Tecnología / CRM / Servidores</td><td class="r neg">−$35,000</td></tr>
+          <tr><td>Administración académica</td><td class="r neg">−$25,000</td></tr>
+          <tr><td>Marketing controlado</td><td class="r neg">−$20,000</td></tr>
+          <tr><td>Legal / Contable</td><td class="r neg">−$15,000</td></tr>
+          <tr><td>Soporte / Automatización</td><td class="r neg">−$15,000</td></tr>
+          <tr><td>Dirección y Consejo (10%)</td><td class="r neg">−$40,800</td></tr>
+          <tr><td>Reserva Estratégica (20%)</td><td class="r" style="color:var(--c5);">−$81,600</td></tr>
+          <tr class="total-row" style="background:rgba(57,211,83,0.06);"><td style="color:var(--c3);"><strong>Utilidad Neta Libre</strong></td><td class="r" style="color:var(--c3);font-size:18px;"><strong>$38,200</strong></td></tr>
+        </tbody>
+      </table>
+
+      <!-- Visual bars -->
+      <div style="margin-top:20px;">
+        <div style="font-size:10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Distribución del ingreso</div>
+        <div style="height:20px;border-radius:6px;overflow:hidden;display:flex;">
+          <div style="background:#ef4444;width:27%;display:flex;align-items:center;padding-left:8px;font-size:10px;font-family:'Barlow Condensed',sans-serif;">27%</div>
+          <div style="background:#7c3aed;width:30%;display:flex;align-items:center;padding-left:6px;font-size:10px;font-family:'Barlow Condensed',sans-serif;">30%</div>
+          <div style="background:#00e5ff;width:10%;display:flex;align-items:center;padding-left:4px;font-size:10px;font-family:'Barlow Condensed',sans-serif;">10%</div>
+          <div style="background:#059669;width:20%;display:flex;align-items:center;padding-left:6px;font-size:10px;font-family:'Barlow Condensed',sans-serif;">20%</div>
+          <div style="background:#39d353;width:13%;display:flex;align-items:center;padding-left:4px;font-size:10px;font-family:'Barlow Condensed',sans-serif;">13%</div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--light);"><span style="width:8px;height:8px;background:#ef4444;border-radius:2px;display:inline-block;"></span>Costos op.</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--light);"><span style="width:8px;height:8px;background:#7c3aed;border-radius:2px;display:inline-block;"></span>Líderes</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--light);"><span style="width:8px;height:8px;background:#00e5ff;border-radius:2px;display:inline-block;"></span>Dirección</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--light);"><span style="width:8px;height:8px;background:#059669;border-radius:2px;display:inline-block;"></span>Reserva</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--light);"><span style="width:8px;height:8px;background:#39d353;border-radius:2px;display:inline-block;"></span>Utilidad</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right col -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Distribución -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),transparent)"></div>
+        <h3>Distribución Interna</h3>
+        <table class="tbl">
+          <thead><tr><th>Área</th><th class="r">%</th><th class="r">Monto</th></tr></thead>
+          <tbody>
+            <tr><td>Infraestructura central</td><td class="r" style="color:var(--c1);">40%</td><td class="r">$163,200</td></tr>
+            <tr><td>Incentivos líderes</td><td class="r" style="color:var(--c4);">30%</td><td class="r">$122,400</td></tr>
+            <tr><td>Reserva estratégica</td><td class="r" style="color:var(--c3);">20%</td><td class="r">$81,600</td></tr>
+            <tr class="total-row"><td>Dirección / Consejo</td><td class="r" style="color:var(--c5);">10%</td><td class="r">$40,800</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Fondo reserva -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c5),transparent)"></div>
+        <h3>Fondo de Reserva Acumulado</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="padding:12px;background:var(--s2);border-radius:8px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--c5);line-height:1;">$81.6K</div>
+            <div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Mensual / Célula</div>
+          </div>
+          <div style="padding:12px;background:var(--s2);border-radius:8px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--c5);line-height:1;">$979K</div>
+            <div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Anual / Célula</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;padding:10px;background:rgba(57,211,83,0.05);border-radius:8px;border:1px solid rgba(57,211,83,0.15);font-size:12px;color:var(--c3);">
+          Con 5 células → $4.9M en reserva anual. Expansión sin deuda.
+        </div>
+      </div>
+
+      <!-- Punto equilibrio -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c2),transparent)"></div>
+        <h3>Punto de Equilibrio</h3>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:4px;">
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--c2);line-height:1;">80</div>
+            <div style="font-size:11px;color:var(--light);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Alumnos mínimo</div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;color:var(--light);line-height:1.7;">
+              Debajo de 80 → frágil<br>
+              80–150 → rentable<br>
+              <span style="color:var(--c3);">150+ → crecimiento sólido ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Escalamiento table -->
+  <div class="card mb24">
+    <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c3))"></div>
+    <h3>Escalamiento Financiero por Células</h3>
+    <div style="overflow-x:auto;">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Células</th>
+            <th>Fase</th>
+            <th class="r">Ingreso Mensual</th>
+            <th class="r">Ingreso Anual</th>
+            <th class="r">MRR Membresías</th>
+            <th class="r">Miembros Selectos</th>
+            <th class="r">Reserva Anual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:rgba(0,229,255,0.04)">
+            <td><strong>1 ← Ahora</strong></td>
+            <td><span class="badge" style="background:rgba(0,229,255,0.12);color:var(--c1);">CDMX</span></td>
+            <td class="r">$408,000</td>
+            <td class="r">$4,896,000</td>
+            <td class="r pos">$27,000</td>
+            <td class="r">45</td>
+            <td class="r">$979,200</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="badge" style="background:rgba(57,211,83,0.12);color:var(--c3);">BA + 3 LATAM</span></td>
+            <td class="r">$2,040,000</td>
+            <td class="r">$24,480,000</td>
+            <td class="r pos">$135,000</td>
+            <td class="r">225</td>
+            <td class="r">$4,896,000</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><span class="badge" style="background:rgba(251,191,36,0.12);color:var(--c5);">Red LATAM</span></td>
+            <td class="r">$4,080,000</td>
+            <td class="r">$48,960,000</td>
+            <td class="r pos">$270,000</td>
+            <td class="r">450</td>
+            <td class="r">$9,792,000</td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td><span class="badge" style="background:rgba(168,85,247,0.12);color:var(--c4);">Continental</span></td>
+            <td class="r">$6,120,000</td>
+            <td class="r">$73,440,000</td>
+            <td class="r pos">$405,000</td>
+            <td class="r">675</td>
+            <td class="r">$14,688,000</td>
+          </tr>
+          <tr class="total-row">
+            <td>25</td>
+            <td><span class="badge" style="background:rgba(244,63,94,0.12);color:var(--c6);">Global</span></td>
+            <td class="r" style="color:var(--c1);">$10,200,000</td>
+            <td class="r" style="color:var(--c1);">$122,400,000</td>
+            <td class="r pos">$675,000</td>
+            <td class="r">1,125</td>
+            <td class="r">$24,480,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MRR visual + Independence -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),transparent)"></div>
+      <h3>Crecimiento MRR Membresías</h3>
+      <div class="bar-chart" style="height:120px;margin-bottom:8px;">
+        <div class="bar-col">
+          <div class="bar-val">$27K</div>
+          <div class="bar-fill" style="height:4%;background:linear-gradient(180deg,var(--c1),var(--c4));"></div>
+          <div class="bar-lbl">1 cél.</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">$135K</div>
+          <div class="bar-fill" style="height:20%;background:linear-gradient(180deg,var(--c1),var(--c4));"></div>
+          <div class="bar-lbl">5 cél.</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">$270K</div>
+          <div class="bar-fill" style="height:40%;background:linear-gradient(180deg,var(--c1),var(--c4));"></div>
+          <div class="bar-lbl">10 cél.</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">$405K</div>
+          <div class="bar-fill" style="height:60%;background:linear-gradient(180deg,var(--c1),var(--c4));"></div>
+          <div class="bar-lbl">15 cél.</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">$675K</div>
+          <div class="bar-fill" style="height:100%;background:linear-gradient(180deg,var(--c1),var(--c4));opacity:1;"></div>
+          <div class="bar-lbl">25 cél.</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--light);line-height:1.6;">
+        Cuando MRR supere <span style="color:white;">$400K</span>, el sistema ya no depende de lanzamientos. Eso es estabilidad estructural.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),transparent)"></div>
+      <h3>Punto de Independencia</h3>
+      <div style="font-size:13px;color:var(--light);margin-bottom:14px;">MotusDAO se vuelve institucional cuando:</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="padding:10px 14px;background:var(--s2);border-radius:8px;display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--c3);font-size:16px;">✓</span>
+          <span style="font-size:13px;">10+ células activas</span>
+        </div>
+        <div style="padding:10px 14px;background:var(--s2);border-radius:8px;display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--c3);font-size:16px;">✓</span>
+          <span style="font-size:13px;">300+ miembros selectos</span>
+        </div>
+        <div style="padding:10px 14px;background:var(--s2);border-radius:8px;display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--c3);font-size:16px;">✓</span>
+          <span style="font-size:13px;">Reserva cubre 6 meses</span>
+        </div>
+        <div style="padding:10px 14px;background:var(--s2);border-radius:8px;display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--c3);font-size:16px;">✓</span>
+          <span style="font-size:13px;">CEO ya no opera micro</span>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:rgba(0,229,255,0.05);border-radius:8px;border:1px solid rgba(0,229,255,0.15);font-size:13px;color:var(--c1);">
+        Ahí deja de ser proyecto. Se vuelve sistema.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: EXPANSIÓN
+════════════════════════════════════════════════ -->
+<div id="p-expansion" class="page">
+  <div class="sec-title">Plan de Expansión</div>
+  <div class="sec-sub">CDMX → Buenos Aires → LATAM → Red Regional → Liderazgo Global</div>
+
+  <div class="g-wide">
+    <!-- Timeline -->
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c3),var(--c4))"></div>
+      <h3>Hoja de Ruta Geográfica</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--c1);"></div>
+          <div class="tl-phase" style="color:var(--c1);">Fase 1 · Año 1 · Ahora</div>
+          <div class="tl-title">CDMX — Célula Fundacional</div>
+          <div class="tl-body">15 líderes · 150 alumnos · 45 miembros selectos · 3 líderes emergentes. CDMX se convierte en laboratorio de estándar.</div>
+          <div class="tl-tags">
+            <span class="badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">12 meses</span>
+            <span class="badge" style="background:var(--s2);color:var(--light);">1 célula</span>
+            <span class="badge" style="background:var(--s2);color:var(--light);">$408K/mes</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--c3);"></div>
+          <div class="tl-phase" style="color:var(--c3);">Fase 2 · Año 1–2</div>
+          <div class="tl-title">Buenos Aires — Replicación</div>
+          <div class="tl-body">Se activa cuando CDMX estable 6 meses · 6 líderes transferibles · 60 alumnos potenciales en Argentina · Supervisor asignado. 6 líderes México + 6 argentinos = 12 iniciales → 15 en 6 meses.</div>
+          <div class="tl-tags">
+            <span class="badge" style="background:rgba(57,211,83,0.1);color:var(--c3);">Requisito: CDMX 6m estable</span>
+            <span class="badge" style="background:var(--s2);color:var(--light);">1 célula piloto</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--c5);"></div>
+          <div class="tl-phase" style="color:var(--c5);">Fase 3 · Año 2–3</div>
+          <div class="tl-title">LATAM — Expansión Controlada</div>
+          <div class="tl-body">1 célula por ciudad primero. No 3, no 5. Una. 12 meses de incubación por ciudad. Al llegar a 15 líderes → célula formal robusta.</div>
+          <div class="tl-tags">
+            <span class="badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Bogotá</span>
+            <span class="badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Medellín</span>
+            <span class="badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Santiago</span>
+            <span class="badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Lima</span>
+            <span class="badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">São Paulo</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--c4);"></div>
+          <div class="tl-phase" style="color:var(--c4);">Fase 4 · Año 3–4</div>
+          <div class="tl-title">Red Regional — Federación LATAM</div>
+          <div class="tl-body">6–8 células activas. Se activa Consejo Regional LATAM. 1 representante por célula. Aprueba nuevas aperturas y supervisa certificación continental.</div>
+          <div class="tl-tags">
+            <span class="badge" style="background:rgba(168,85,247,0.1);color:var(--c4);">Consejo Regional</span>
+            <span class="badge" style="background:var(--s2);color:var(--light);">6–8 células</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--c2);"></div>
+          <div class="tl-phase" style="color:var(--c2);">Fase 5 · Año 4–5</div>
+          <div class="tl-title">Expansión Regional Secundaria</div>
+          <div class="tl-body">Cada país abre 3–5 células en ciudades secundarias: CDMX + Guadalajara + Monterrey + Querétaro + Puebla. Solo si hay 15 líderes activos + 100 alumnos estables por ciudad.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--c6);"></div>
+          <div class="tl-phase" style="color:var(--c6);">Fase 6 · Año 5–7</div>
+          <div class="tl-title">Liderazgo Global</div>
+          <div class="tl-body">No entras tú. Entra un líder formado. 1 célula piloto por país con mismo estándar, mismo funnel, mismo Manual PSM.</div>
+          <div class="tl-tags">
+            <span class="badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">España</span>
+            <span class="badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">EEUU hispano</span>
+            <span class="badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Brasil</span>
+            <span class="badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Portugal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: cities + scale -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Escalamiento -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c2),transparent)"></div>
+        <h3>Escalamiento de Células</h3>
+        <div class="scale-item now">
+          <div class="scale-n">1</div>
+          <div class="scale-info">
+            <div class="si-lbl">CDMX · Fase 1 ← Ahora</div>
+            <div class="si-val">$408K/mes · $4.9M/año</div>
+          </div>
+          <div class="scale-right">
+            <div class="scale-mrr">$27K</div>
+            <div class="scale-mrr-lbl">MRR</div>
+          </div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-n" style="color:var(--c3);">5</div>
+          <div class="scale-info">
+            <div class="si-lbl">CDMX + BA + 3 LATAM</div>
+            <div class="si-val">$2.0M/mes · $24.5M/año</div>
+          </div>
+          <div class="scale-right">
+            <div class="scale-mrr">$135K</div>
+            <div class="scale-mrr-lbl">MRR</div>
+          </div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-n" style="color:var(--c5);">15</div>
+          <div class="scale-info">
+            <div class="si-lbl">Red LATAM fuerte · Año 4</div>
+            <div class="si-val">$6.1M/mes · $73M/año</div>
+          </div>
+          <div class="scale-right">
+            <div class="scale-mrr">$405K</div>
+            <div class="scale-mrr-lbl">MRR</div>
+          </div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-n" style="color:var(--c6);">25</div>
+          <div class="scale-info">
+            <div class="si-lbl">Infraestructura continental · Año 7</div>
+            <div class="si-val">$10.2M/mes · $122M/año</div>
+          </div>
+          <div class="scale-right">
+            <div class="scale-mrr">$675K</div>
+            <div class="scale-mrr-lbl">MRR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ciudades LATAM -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),transparent)"></div>
+        <h3>Ciudades Estratégicas LATAM</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="city-card">
+            <div class="city-flag">🇲🇽</div>
+            <div class="city-info">
+              <div class="city-name">Ciudad de México</div>
+              <div class="city-detail">Célula fundacional · Laboratorio de estándar</div>
+            </div>
+            <div class="city-phase"><span class="badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">ACTIVA</span></div>
+          </div>
+          <div class="city-card">
+            <div class="city-flag">🇦🇷</div>
+            <div class="city-info">
+              <div class="city-name">Buenos Aires</div>
+              <div class="city-detail">Primera replicación · Año 2</div>
+            </div>
+            <div class="city-phase"><span class="badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">PRÓXIMA</span></div>
+          </div>
+          <div class="city-card">
+            <div class="city-flag">🇨🇴</div>
+            <div class="city-info">
+              <div class="city-name">Bogotá / Medellín</div>
+              <div class="city-detail">Fase 3 · 1 célula por ciudad</div>
+            </div>
+            <div class="city-phase"><span class="badge" style="background:var(--s2);color:var(--muted);">AÑO 3</span></div>
+          </div>
+          <div class="city-card">
+            <div class="city-flag">🇨🇱</div>
+            <div class="city-info">
+              <div class="city-name">Santiago</div>
+              <div class="city-detail">Fase 3 · Hub Cono Sur</div>
+            </div>
+            <div class="city-phase"><span class="badge" style="background:var(--s2);color:var(--muted);">AÑO 3</span></div>
+          </div>
+          <div class="city-card">
+            <div class="city-flag">🇵🇪</div>
+            <div class="city-info">
+              <div class="city-name">Lima</div>
+              <div class="city-detail">Fase 3</div>
+            </div>
+            <div class="city-phase"><span class="badge" style="background:var(--s2);color:var(--muted);">AÑO 3</span></div>
+          </div>
+          <div class="city-card">
+            <div class="city-flag">🌍</div>
+            <div class="city-info">
+              <div class="city-name">España · EEUU · Brasil · Portugal</div>
+              <div class="city-detail">Fase 6 · Líder formado, no CEO directo</div>
+            </div>
+            <div class="city-phase"><span class="badge" style="background:var(--s2);color:var(--muted);">AÑO 5–7</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: C-SUITE
+════════════════════════════════════════════════ -->
+<div id="p-ejecutivos" class="page">
+  <div class="sec-title">Estructura Ejecutiva</div>
+  <div class="sec-sub">C-Suite · Gobierno Multinivel · No escalas células sin escalar gobierno</div>
+
+  <!-- Org tree simplified -->
+  <div class="card mb24">
+    <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c4),var(--c3))"></div>
+    <h3>Organigrama</h3>
+    <div style="text-align:center;padding:10px 0;">
+      <div style="display:inline-block;padding:10px 24px;border-radius:10px;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.3);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--c1);margin-bottom:4px;">CEO</div>
+      <div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+      <div style="display:inline-block;padding:8px 20px;border-radius:8px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;color:var(--c4);margin-bottom:4px;">Consejo Global (5+ células)</div>
+      <div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+      <div style="display:inline-block;padding:8px 20px;border-radius:8px;background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;color:var(--c6);margin-bottom:4px;">Director Clínico</div>
+      <div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+        <div class="org-box" style="color:var(--c3);">COO</div>
+        <div class="org-box" style="color:var(--c5);">CFO</div>
+        <div class="org-box" style="color:var(--c1);">CTO</div>
+        <div class="org-box" style="color:var(--c2);">CMO</div>
+      </div>
+      <div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+        <div class="org-box" style="font-size:12px;color:var(--light);">Dir. Regional</div>
+        <div class="org-box" style="font-size:12px;color:var(--light);">Sup. Clínico</div>
+        <div class="org-box" style="font-size:12px;color:var(--light);">Coord. Operativo</div>
+      </div>
+      <div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
+        <div class="org-box" style="font-size:11px;color:var(--muted);">Coord. Celular</div>
+        <div class="org-box" style="font-size:11px;color:var(--muted);">Resp. Académico</div>
+        <div class="org-box" style="font-size:11px;color:var(--muted);">Resp. Encuentros</div>
+        <div class="org-box" style="font-size:11px;color:var(--muted);">Resp. CRM</div>
+        <div class="org-box" style="font-size:11px;color:var(--muted);">Resp. Reclutamiento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exec cards grid -->
+  <div class="g3 mb24">
+    <div class="exec-card" style="border-top-color:var(--c1);">
+      <div class="exec-role" style="color:var(--c1);">CEO</div>
+      <div class="exec-mission">Arquitecto de Infraestructura</div>
+      <div class="exec-list">
+        ✗ No coordina talleres<br>
+        ✗ No revisa Telegram diario<br>
+        ✗ No organiza agenda micro<br><br>
+        ✓ Define arquitectura de expansión<br>
+        ✓ Aprueba apertura de células<br>
+        ✓ Nombra Directores Regionales<br>
+        ✓ Supervisa Consejo Global<br>
+        ✓ Alianzas estratégicas
+      </div>
+      <div class="exec-kpi">
+        <div class="exec-kpi-title">KPIs</div>
+        <div class="exec-kpi-list">Células estables · Líderes formados · Crecimiento fractal · Estándar sostenido</div>
+      </div>
+    </div>
+
+    <div class="exec-card" style="border-top-color:var(--c3);">
+      <div class="exec-role" style="color:var(--c3);">COO</div>
+      <div class="exec-mission">Operación Celular</div>
+      <div class="exec-list">
+        ✓ Calendario global encuentros<br>
+        ✓ Activación mensual células<br>
+        ✓ Supervisión cumplimiento funnel<br>
+        ✓ Control ejecución talleres<br>
+        ✓ Reportes mensuales células
+      </div>
+      <div class="exec-kpi">
+        <div class="exec-kpi-title">KPIs</div>
+        <div class="exec-kpi-list">% líderes completan funnel · % talleres ejecutados · % certificaciones · Retención membresía</div>
+      </div>
+    </div>
+
+    <div class="exec-card" style="border-top-color:var(--c5);">
+      <div class="exec-role" style="color:var(--c5);">CFO</div>
+      <div class="exec-mission">Finanzas y Sostenibilidad</div>
+      <div class="exec-list">
+        ✓ Flujo mensual por célula<br>
+        ✓ Distribución de ingresos<br>
+        ✓ Fondo de reserva<br>
+        ✓ Estructura membresías<br>
+        ✓ Reparto por usuarios asignados
+      </div>
+      <div class="exec-kpi">
+        <div class="exec-kpi-title">KPIs</div>
+        <div class="exec-kpi-list">MRR total · Margen operativo · Reserva 6 meses · % reinversión infra</div>
+      </div>
+    </div>
+
+    <div class="exec-card" style="border-top-color:var(--c1);opacity:0.9;">
+      <div class="exec-role" style="color:var(--c1);">CTO</div>
+      <div class="exec-mission">Infraestructura Digital</div>
+      <div class="exec-list">
+        ✓ CRM central<br>
+        ✓ Dashboard tiempo real<br>
+        ✓ Certificados automatizados<br>
+        ✓ Asignación usuarios<br>
+        ✓ Metaverso encuentros<br>
+        ✓ Seguridad datos clínicos
+      </div>
+      <div class="exec-kpi">
+        <div class="exec-kpi-title">KPIs</div>
+        <div class="exec-kpi-list">% automatización · Tiempo emisión cert. · Tiempo asignación usuario · Estabilidad plataforma</div>
+      </div>
+    </div>
+
+    <div class="exec-card" style="border-top-color:var(--c2);">
+      <div class="exec-role" style="color:var(--c2);">CMO</div>
+      <div class="exec-mission">Crecimiento Estratégico</div>
+      <div class="exec-list">
+        ✓ Reclutamiento LinkedIn<br>
+        ✓ Campañas orgánicas<br>
+        ✓ Embajadores regionales<br>
+        ✓ Eventos online abiertos<br>
+        ✓ Posicionamiento como infra clínica
+      </div>
+      <div class="exec-kpi">
+        <div class="exec-kpi-title">KPIs</div>
+        <div class="exec-kpi-list">Nuevos inscritos · Costo adquisición · Conversión cert. · Conversión membresía</div>
+      </div>
+    </div>
+
+    <div class="exec-card" style="border-top-color:var(--c6);">
+      <div class="exec-role" style="color:var(--c6);">Dir. Clínico</div>
+      <div class="exec-mission">Estándar y Ética — CRÍTICO</div>
+      <div class="exec-list">
+        ✓ Rúbrica certificación<br>
+        ✓ Supervisión verificación casos<br>
+        ✓ Manual PSM<br>
+        ✓ Evaluación líderes<br>
+        ✓ Formación continua
+      </div>
+      <div class="exec-kpi">
+        <div class="exec-kpi-title">KPIs</div>
+        <div class="exec-kpi-list">Calidad casos · Consistencia clínica · Evaluación anual líderes · Reportes ética</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activación por fase -->
+  <div class="card">
+    <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),transparent)"></div>
+    <h3>Cuándo Activar Cada Rol</h3>
+    <div style="overflow-x:auto;">
+      <table class="tbl">
+        <thead><tr><th>Rol</th><th>Fase CDMX (Año 1)</th><th>Fase LATAM (Año 2–3)</th><th>Fase Global (Año 4+)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CEO</strong></td><td style="color:var(--c5);">Tú · Operativo</td><td style="color:var(--c3);">Tú · Arquitecto</td><td style="color:var(--c1);">Solo arquitectura</td></tr>
+          <tr><td><strong>COO</strong></td><td>1 líder fuerte (part)</td><td style="color:var(--c3);">Full time</td><td style="color:var(--c1);">COOs regionales</td></tr>
+          <tr><td><strong>CFO</strong></td><td>Tú + contador</td><td style="color:var(--c3);">Dedicado</td><td style="color:var(--c1);">CFO + regional</td></tr>
+          <tr><td><strong>CTO</strong></td><td>Externo parcial</td><td style="color:var(--c3);">Se fortalece</td><td style="color:var(--c1);">Equipo tech</td></tr>
+          <tr><td><strong>CMO</strong></td><td>Compartido</td><td style="color:var(--c3);">Dedicado</td><td style="color:var(--c1);">CMOs regionales</td></tr>
+          <tr class="total-row"><td><strong>Dir. Clínico</strong></td><td style="color:var(--c6);">Tú · CRÍTICO</td><td style="color:var(--c6);">Independiente</td><td style="color:var(--c6);">Consejo Clínico</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CULTURA
+════════════════════════════════════════════════ -->
+<div id="p-cultura" class="page">
+  <div class="sec-title">Cultura Fundacional</div>
+  <div class="sec-sub">La cultura no escala sola. Se diseña. Sin ella, el fractal colapsa.</div>
+
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c4))"></div>
+        <h3>Principios que Sostienen Todo</h3>
+        <div class="principle">
+          <div class="p-num">01</div>
+          <div class="p-body"><strong>Paciente primero.</strong> La decisión clínica siempre prevalece. Sin compromiso ético no hay estándar que valga.</div>
+        </div>
+        <div class="principle">
+          <div class="p-num">02</div>
+          <div class="p-body"><strong>El liderazgo se gana.</strong> No se compra, no se hereda, no se declara. Se obtiene dentro del funnel.</div>
+        </div>
+        <div class="principle">
+          <div class="p-num">03</div>
+          <div class="p-body"><strong>Certificación es filtro real.</strong> No ceremonial. Quien no pasa la rúbrica, no avanza. Sin excepciones.</div>
+        </div>
+        <div class="principle">
+          <div class="p-num">04</div>
+          <div class="p-body"><strong>Cultura antes que velocidad.</strong> Crecer rápido sin cultura = colapso. Densidad antes que expansión.</div>
+        </div>
+        <div class="principle">
+          <div class="p-num">05</div>
+          <div class="p-body"><strong>Estándar protege las finanzas.</strong> Sin reputación, no hay usuarios. Sin usuarios, no hay membresía. Sin membresía, no hay sistema.</div>
+        </div>
+        <div class="principle">
+          <div class="p-num">06</div>
+          <div class="p-body"><strong>Infraestructura antes que volumen.</strong> CRM, sistema, gobierno → primero. Luego crecimiento.</div>
+        </div>
+      </div>
+
+      <!-- Tech infra -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),transparent)"></div>
+        <h3>Sistema Tecnológico</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);border:1px solid var(--border);">🔵 CRM central unificado</div>
+          <div style="padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);border:1px solid var(--border);">📊 Dashboard tiempo real</div>
+          <div style="padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);border:1px solid var(--border);">🏆 Certificados automatizados</div>
+          <div style="padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);border:1px solid var(--border);">📅 Calendario global celular</div>
+          <div style="padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);border:1px solid var(--border);">🌐 Metaverso encuentros</div>
+          <div style="padding:10px;background:var(--s2);border-radius:8px;font-size:12px;color:var(--light);border:1px solid var(--border);">⚡ Asignación auto usuarios</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Reclutamiento -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),transparent)"></div>
+        <h3>Protocolo de Reclutamiento</h3>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px;padding:10px;background:var(--s2);border-radius:8px;">
+          Fuentes: LinkedIn · Plataformas clínicas · Referidos · Eventos · Universidades · Psicólogos independientes
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">01</span>Contacto directo</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">02</span>Invitación a Curso</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">03</span>Sesión informativa</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">04</span>Inscripción + Telegram</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">05</span>Participación activa</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">06</span>Taller → Encuentro</div>
+          <div style="padding:8px 12px;background:var(--s2);border-radius:6px;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="color:var(--c1);min-width:20px;font-family:'Bebas Neue',sans-serif;">07</span>Certificación → Evaluación liderazgo</div>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:rgba(244,63,94,0.06);border-radius:8px;border:1px solid rgba(244,63,94,0.2);font-size:12px;color:var(--c6);">
+          ⚠ Si alguien externo quiere liderar rápido → señal de alerta. El liderazgo se gana dentro.
+        </div>
+      </div>
+
+      <!-- Obligaciones -->
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c5),transparent)"></div>
+        <h3>Obligaciones del Sistema</h3>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="gold-rule"><span class="gr-icon">📋</span><span class="gr-text">Consejo celular mensual obligatorio</span></div>
+          <div class="gold-rule"><span class="gr-icon">🔬</span><span class="gr-text">Revisión clínica mensual obligatoria</span></div>
+          <div class="gold-rule"><span class="gr-icon">📊</span><span class="gr-text">Reporte operativo mensual</span></div>
+          <div class="gold-rule"><span class="gr-icon">⭐</span><span class="gr-text">Evaluación anual de líderes</span></div>
+          <div class="gold-rule"><span class="gr-icon">🎓</span><span class="gr-text">Supervisión clínica obligatoria</span></div>
+          <div class="gold-rule"><span class="gr-icon">📝</span><span class="gr-text">Grabación estructurada encuentros</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: RIESGOS
+════════════════════════════════════════════════ -->
+<div id="p-riesgos" class="page">
+  <div class="sec-title">Riesgos y Mitigación</div>
+  <div class="sec-sub">El estándar protege las finanzas. La cultura protege el sistema.</div>
+
+  <div class="g2 mb24">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="risk-card" style="border-left-color:var(--c6);">
+        <div class="risk-title" style="color:var(--c6);">🔴 Expandir sin estándar</div>
+        <div class="risk-mit">Nivel: Crítico. Consecuencia: colapso reputacional en 2 años.<br><span>Mitigación: No abrir célula sin 6 líderes certificados fuertes.</span></div>
+      </div>
+      <div class="risk-card" style="border-left-color:var(--c6);">
+        <div class="risk-title" style="color:var(--c6);">🔴 Dilución cultural al escalar</div>
+        <div class="risk-mit">15 líderes desalineados crean subculturas que fragmentan identidad.<br><span>Mitigación: Consejo Global activo + revisión mensual obligatoria.</span></div>
+      </div>
+      <div class="risk-card" style="border-left-color:var(--c5);">
+        <div class="risk-title" style="color:var(--c5);">🟡 Desorden operativo</div>
+        <div class="risk-mit">Simultaneidad sin supervisión baja estándar clínico.<br><span>Mitigación: COO fuerte + CRM central + calendario unificado.</span></div>
+      </div>
+      <div class="risk-card" style="border-left-color:var(--c5);">
+        <div class="risk-title" style="color:var(--c5);">🟡 Saltarse el funnel</div>
+        <div class="risk-mit">Ingresar externos directo como líderes destruye filtro cultural.<br><span>Mitigación: Protocolo estricto. Todo externo entra por Curso. Sin excepciones.</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="risk-card" style="border-left-color:var(--c5);">
+        <div class="risk-title" style="color:var(--c5);">🟡 Tecnología sin datos</div>
+        <div class="risk-mit">Metaverso no sustituye supervisión. Plataforma sin CRM → caos digital con 15+ células.<br><span>Mitigación: Infraestructura digital antes que volumen.</span></div>
+      </div>
+      <div class="risk-card" style="border-left-color:var(--c3);">
+        <div class="risk-title" style="color:var(--c3);">🟢 CEO operando micro en Año 3</div>
+        <div class="risk-mit">Frena el fractal. El CEO que opera talleres en Año 3 bloquea todo el crecimiento.<br><span>Mitigación: Delegación planificada. COO full time desde Fase LATAM.</span></div>
+      </div>
+      <div class="risk-card" style="border-left-color:var(--c3);">
+        <div class="risk-title" style="color:var(--c3);">🟢 Expansión múltiple simultánea</div>
+        <div class="risk-mit">Abrir 3 ciudades a la vez sin consolidar = recursos dispersos.<br><span>Mitigación: 1 ciudad por país. Densidad antes que expansión. Siempre.</span></div>
+      </div>
+      <div class="risk-card" style="border-left-color:var(--c1);">
+        <div class="risk-title" style="color:var(--c1);">🔵 Dependencia de lanzamientos</div>
+        <div class="risk-mit">Ingresos solo por cursos = frágil. El sistema depende de ciclos.<br><span>Mitigación: Construir MRR membresía hasta 400K+ mensuales.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reglas de Oro -->
+  <div class="card">
+    <div class="card-accent" style="background:linear-gradient(90deg,var(--c5),var(--c2))"></div>
+    <h3>Reglas de Oro — Globales</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="gold-rule"><span class="gr-icon" style="color:var(--c6);">⬡</span><span class="gr-text"><strong>No</strong> abrir célula sin 6 líderes certificados</span></div>
+      <div class="gold-rule"><span class="gr-icon" style="color:var(--c6);">◎</span><span class="gr-text"><strong>No</strong> asignar usuarios sin membresía activa</span></div>
+      <div class="gold-rule"><span class="gr-icon" style="color:var(--c6);">△</span><span class="gr-text"><strong>No</strong> crecer sin Consejo Regional</span></div>
+      <div class="gold-rule"><span class="gr-icon" style="color:var(--c6);">◇</span><span class="gr-text"><strong>No</strong> certificar sin rúbrica clínica real</span></div>
+      <div class="gold-rule" style="grid-column:span 2;"><span class="gr-icon" style="color:var(--c5);">▲</span><span class="gr-text" style="color:var(--c5);"><strong>Cultura antes que volumen. Siempre.</strong></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: FUNDADOR
+════════════════════════════════════════════════ -->
+<div id="p-fundador" class="page">
+  <div class="sec-title">Evolución del Fundador</div>
+  <div class="sec-sub">Benjamin · Si operas micro en Año 3, frenas el fractal</div>
+
+  <div class="g-wide">
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),var(--c1))"></div>
+      <h3>Tu Transformación Año a Año</h3>
+      <div class="founder-step">
+        <div class="fs-year" style="color:var(--c1);">AÑO<br>1</div>
+        <div>
+          <div class="fs-role">Arquitecto Operativo</div>
+          <div class="fs-desc">Construyes la primera célula. Defines el estándar en persona. Certificas a los primeros 15 líderes. Eres CEO + Director Clínico. Operas directo porque necesitas entender cada pieza del sistema antes de delegar.</div>
+        </div>
+      </div>
+      <div class="founder-step">
+        <div class="fs-year" style="color:var(--c3);">AÑO<br>2</div>
+        <div>
+          <div class="fs-role">Custodio del Estándar</div>
+          <div class="fs-desc">CDMX ya corre. Abres Buenos Aires con líderes formados. Empiezas a separar el Director Clínico de tu rol. COO asume operación diaria. Tú proteges cultura y calificas nuevas aperturas.</div>
+        </div>
+      </div>
+      <div class="founder-step">
+        <div class="fs-year" style="color:var(--c4);">AÑO<br>3</div>
+        <div>
+          <div class="fs-role">CEO Institucional</div>
+          <div class="fs-desc">5–6 células activas. Ya no tocas talleres ni calendarios micro. COO full time. Director Clínico independiente. Tú defines expansión, firmas apertura de ciudades, supervisas Consejo LATAM.</div>
+        </div>
+      </div>
+      <div class="founder-step">
+        <div class="fs-year" style="color:var(--c5);">AÑO<br>5</div>
+        <div>
+          <div class="fs-role">Arquitecto Continental</div>
+          <div class="fs-desc">15 células. Red LATAM sólida. Los líderes que formaste en Año 1 ya abren sus propias células. Tú trabajas en estructura global: España, EEUU, Brasil. La federación corre sin ti en el día a día.</div>
+        </div>
+      </div>
+      <div class="founder-step" style="border-bottom:none;">
+        <div class="fs-year" style="color:var(--c6);">AÑO<br>7</div>
+        <div>
+          <div class="fs-role">Arquitecto Global</div>
+          <div class="fs-desc">La red clínica digital hispanohablante más sólida del mundo. No por tamaño. Por estructura. Consejo Global de 15 miembros. 25+ células. Investigación multicéntrica. Infraestructura institucional real.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary + message -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c2),var(--c4))"></div>
+        <h3>La Esencia del Plan</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+          <div style="padding:12px 16px;background:rgba(244,63,94,0.06);border-radius:8px;border-left:3px solid var(--c6);font-size:13px;color:var(--light);">
+            <strong style="color:white;">No se basa en marketing.</strong><br>No se basa en volumen. No se basa en entusiasmo.
+          </div>
+          <div style="padding:12px 16px;background:rgba(0,229,255,0.05);border-radius:8px;border-left:3px solid var(--c1);font-size:13px;color:var(--light);">
+            <strong style="color:var(--c1);">Se basa en:</strong><br>Estándar clínico replicable + Formación disciplinada de líderes + Gobierno multinivel.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c3),transparent)"></div>
+        <h3>Línea Temporal Realista</h3>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--light);">
+          <div style="display:flex;gap:10px;"><span style="color:var(--c1);font-family:'Barlow Condensed',sans-serif;font-weight:700;min-width:48px;">Año 1</span><span>CDMX consolidada</span></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--c3);font-family:'Barlow Condensed',sans-serif;font-weight:700;min-width:48px;">Año 2</span><span>Buenos Aires + 1 ciudad LATAM</span></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--c5);font-family:'Barlow Condensed',sans-serif;font-weight:700;min-width:48px;">Año 3</span><span>5–6 células regionales</span></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--c4);font-family:'Barlow Condensed',sans-serif;font-weight:700;min-width:48px;">Año 5</span><span>Red continental</span></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--c6);font-family:'Barlow Condensed',sans-serif;font-weight:700;min-width:48px;">Año 7</span><span>Infraestructura global hispanohablante</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c4),var(--c3))"></div>
+        <h3>Ventaja Competitiva Real</h3>
+        <div style="font-size:14px;color:var(--light);line-height:1.8;">
+          No es el metaverso.<br>No es Telegram.<br>No es el curso.<br><br>
+          Es esto:<br><br>
+          <span style="color:white;font-size:16px;font-weight:500;">El liderazgo se gana. No se compra.</span><br><br>
+          El estándar es obligatorio. No decorativo.<br><br>
+          <span style="color:var(--c1);">Eso crea reputación estructural.</span>
+        </div>
+      </div>
+
+      <div style="padding:20px;background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(168,85,247,0.08));border:1px solid rgba(0,229,255,0.2);border-radius:12px;font-size:13px;color:var(--light);line-height:1.8;text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--c1);margin-bottom:8px;">Para Benjamin — CDMX</div>
+        Si ejecutas disciplinadamente la primera célula,<br>
+        MotusDAO puede convertirse en la red clínica digital hispanohablante más sólida en 7 años.<br><br>
+        <strong style="color:white;">No por tamaño. Por estructura.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: ROADMAP
+════════════════════════════════════════════════ -->
+<div id="p-roadmap" class="page">
+  <div class="sec-title">Roadmap Detallado</div>
+  <div class="sec-sub">Mes a mes · Año 1 CDMX → Año 7 Global · Hitos claros y métricas de éxito</div>
+
+  <!-- Year selector -->
+  <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;">
+    <button class="yr-btn active" onclick="showYear(1,this)">Año 1 — CDMX</button>
+    <button class="yr-btn" onclick="showYear(2,this)">Año 2 — Buenos Aires</button>
+    <button class="yr-btn" onclick="showYear(3,this)">Año 3 — LATAM</button>
+    <button class="yr-btn" onclick="showYear(4,this)">Año 4–5 — Red Regional</button>
+    <button class="yr-btn" onclick="showYear(5,this)">Año 5–7 — Global</button>
+  </div>
+
+  <style>
+  .yr-btn {
+    padding: 8px 20px;
+    background: var(--s2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+  }
+  .yr-btn:hover { border-color: var(--b2); color: var(--text); }
+  .yr-btn.active { background: rgba(0,229,255,0.1); border-color: rgba(0,229,255,0.3); color: var(--c1); }
+  .yr-content { display:none; }
+  .yr-content.active { display:block; }
+
+  /* Gantt-style month bar */
+  .gantt-row {
+    display: flex; align-items: center; gap: 0;
+    margin-bottom: 6px;
+  }
+  .gantt-lbl {
+    width: 160px; font-size: 12px; color: var(--light); flex-shrink:0;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing:0.5px;
+  }
+  .gantt-track {
+    flex: 1; height: 28px; background: var(--s3); border-radius: 0 6px 6px 0;
+    position: relative; overflow: hidden;
+  }
+  .gantt-fill {
+    height: 100%; border-radius: 0 6px 6px 0;
+    display: flex; align-items: center; padding: 0 10px;
+    font-size: 11px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    letter-spacing: 0.5px; white-space: nowrap; overflow: hidden;
+  }
+  .gantt-months {
+    display: flex; margin-left: 160px; margin-bottom: 4px;
+  }
+  .gantt-m {
+    flex: 1; text-align: center;
+    font-size: 9px; color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Milestone cards */
+  .ms-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+  @media(max-width:900px){ .ms-grid { grid-template-columns:1fr 1fr; } }
+  .ms-card {
+    background: var(--s2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+    border-top: 3px solid;
+    position: relative;
+  }
+  .ms-month {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+    letter-spacing: 2px; line-height: 1; margin-bottom: 4px;
+  }
+  .ms-label {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--light); margin-bottom: 10px;
+  }
+  .ms-tasks { display:flex; flex-direction:column; gap:5px; }
+  .ms-task {
+    font-size: 12px; color: var(--light); line-height: 1.5;
+    padding: 5px 8px; background: var(--s1); border-radius: 5px;
+    display: flex; gap: 6px; align-items: flex-start;
+  }
+  .ms-task .ms-icon { color: var(--c1); flex-shrink:0; margin-top:1px; }
+  .ms-kpi {
+    margin-top: 10px; padding: 8px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid;
+  }
+  </style>
+
+  <!-- YEAR 1 -->
+  <div id="yr-1" class="yr-content active">
+    <div class="card mb24" style="overflow:visible;">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c3))"></div>
+      <h3>Gantt — Año 1 CDMX (12 Meses)</h3>
+      <div class="gantt-months">
+        <div class="gantt-m">M1</div><div class="gantt-m">M2</div><div class="gantt-m">M3</div>
+        <div class="gantt-m">M4</div><div class="gantt-m">M5</div><div class="gantt-m">M6</div>
+        <div class="gantt-m">M7</div><div class="gantt-m">M8</div><div class="gantt-m">M9</div>
+        <div class="gantt-m">M10</div><div class="gantt-m">M11</div><div class="gantt-m">M12</div>
+      </div>
+      <div class="gantt-row"><div class="gantt-lbl">Reclutamiento</div><div class="gantt-track"><div class="gantt-fill" style="width:100%;background:linear-gradient(90deg,rgba(0,229,255,0.5),rgba(0,229,255,0.15));">Continuo — LinkedIn · Referidos · Plataformas</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Cursos</div><div class="gantt-track"><div class="gantt-fill" style="width:100%;background:linear-gradient(90deg,rgba(57,211,83,0.5),rgba(57,211,83,0.2));">Lanzamiento ciclos mensuales</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Talleres</div><div class="gantt-track"><div class="gantt-fill" style="width:83.3%;background:linear-gradient(90deg,rgba(168,85,247,0.5),rgba(168,85,247,0.2));margin-left:8.33%;">5 talleres simultáneos desde M2</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Certificaciones</div><div class="gantt-track"><div class="gantt-fill" style="width:75%;background:linear-gradient(90deg,rgba(251,191,36,0.5),rgba(251,191,36,0.2));margin-left:16.66%;">Primeras cert. M3 → objetivo 90</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Grupo Selecto</div><div class="gantt-track"><div class="gantt-fill" style="width:66.6%;background:linear-gradient(90deg,rgba(255,107,53,0.5),rgba(255,107,53,0.2));margin-left:25%;">Abierto M4 → 45 miembros objetivo</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">15 Líderes</div><div class="gantt-track"><div class="gantt-fill" style="width:50%;background:linear-gradient(90deg,rgba(244,63,94,0.5),rgba(244,63,94,0.2));margin-left:41.66%;">Consolidados M7 → objetivo completo</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">CRM + Tech</div><div class="gantt-track"><div class="gantt-fill" style="width:25%;background:linear-gradient(90deg,rgba(0,229,255,0.6),rgba(0,229,255,0.3));">Setup M1–M3</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Consejo Celular</div><div class="gantt-track"><div class="gantt-fill" style="width:58.3%;background:linear-gradient(90deg,rgba(168,85,247,0.4),rgba(168,85,247,0.15));margin-left:33.33%;">Activo M5 → mensual obligatorio</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Líderes Emergentes</div><div class="gantt-track"><div class="gantt-fill" style="width:41.6%;background:linear-gradient(90deg,rgba(57,211,83,0.5),rgba(57,211,83,0.2));margin-left:50%;">Detectar 3–5 desde M7</div></div></div>
+      <div class="gantt-row"><div class="gantt-lbl">Prep. Buenos Aires</div><div class="gantt-track"><div class="gantt-fill" style="width:25%;background:linear-gradient(90deg,rgba(251,191,36,0.4),rgba(251,191,36,0.15));margin-left:75%;">Activar si CDMX estable 6m</div></div></div>
+    </div>
+
+    <div class="ms-grid">
+      <div class="ms-card" style="border-top-color:var(--c1);">
+        <div class="ms-month" style="color:var(--c1);">MES 1</div>
+        <div class="ms-label">Fundación</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Reclutar 30–50 psicólogos externos (LinkedIn + referidos)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar 15 líderes núcleo iniciales</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Configurar CRM central + canales Telegram</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Lanzar primer Curso con 30+ inscritos</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Documentar Manual PSM base</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(0,229,255,0.05);border-color:rgba(0,229,255,0.2);color:var(--c1);">KPI: 30+ inscritos Curso M1</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c4);">
+        <div class="ms-month" style="color:var(--c4);">MES 2</div>
+        <div class="ms-label">Activación</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Ejecutar 5 talleres simultáneos (por micro-nodo)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar encuentros clínicos semanales</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Registrar participación activa en CRM</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Continuar reclutamiento externo</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Primera reunión de Consejo de Nodos</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(168,85,247,0.05);border-color:rgba(168,85,247,0.2);color:var(--c4);">KPI: 5 talleres ejecutados</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c3);">
+        <div class="ms-month" style="color:var(--c3);">MES 3</div>
+        <div class="ms-label">Primeras Certificaciones</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Certificar primeros 20–30 participantes</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Aplicar rúbrica clínica real (no ceremonial)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Emitir certificados digitales automáticos</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Primer reporte operativo mensual</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Evaluar deserción y ajustar convocatoria</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(57,211,83,0.05);border-color:rgba(57,211,83,0.2);color:var(--c3);">KPI: 20+ certificaciones M3</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c5);">
+        <div class="ms-month" style="color:var(--c5);">MES 4</div>
+        <div class="ms-label">Apertura Grupo Selecto</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Abrir Grupo Selecto con 10–15 líderes formales</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar membresía $600/mes para miembros</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Asignar primeros usuarios a Grupo Selecto</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Iniciar verificación clínica de casos</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar sistema MRR en CFO</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(251,191,36,0.05);border-color:rgba(251,191,36,0.2);color:var(--c5);">KPI: MRR primer ingreso recurrente</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c2);">
+        <div class="ms-month" style="color:var(--c2);">MES 5–6</div>
+        <div class="ms-label">Consolidación</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar Consejo Celular mensual formal</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Detectar primeros líderes emergentes fuertes</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Alcanzar 45+ miembros Grupo Selecto</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Primer fondo de reserva: $81.6K</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Revisar calidad clínica con Dir. Clínico</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(255,107,53,0.05);border-color:rgba(255,107,53,0.2);color:var(--c2);">KPI: 45 miembros selectos activos</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c6);">
+        <div class="ms-month" style="color:var(--c6);">MES 7–12</div>
+        <div class="ms-label">Escala y Preparación BA</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Completar 15 líderes certificados en M7</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Alcanzar 150 alumnos activos reales</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Identificar 6 líderes transferibles para BA</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>3–5 líderes emergentes listos Año 2</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Preparar apertura célula Buenos Aires</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(244,63,94,0.05);border-color:rgba(244,63,94,0.2);color:var(--c6);">KPI: 15 líderes · 150 alumnos · $408K/mes</div>
+      </div>
+    </div>
+
+    <!-- Metrics summary -->
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c1),var(--c3))"></div>
+      <h3>Métricas de Éxito — Fin de Año 1</h3>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+        <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--c1);line-height:1;">15</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Líderes Cert.</div></div>
+        <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--c3);line-height:1;">150</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Alumnos</div></div>
+        <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--c5);line-height:1;">45</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Grupo Selecto</div></div>
+        <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--c4);line-height:1;">$408K</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Ingreso/Mes</div></div>
+        <div style="text-align:center;padding:14px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--c2);line-height:1;">$979K</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Reserva Anual</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR 2 -->
+  <div id="yr-2" class="yr-content">
+    <div class="ms-grid">
+      <div class="ms-card" style="border-top-color:var(--c1);">
+        <div class="ms-month" style="color:var(--c1);">Q1 — Año 2</div>
+        <div class="ms-label">Validar CDMX estable</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Confirmar 6 meses CDMX estable sin intervención CEO</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Seleccionar y preparar 6 líderes transferibles a Argentina</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Identificar 60 psicólogos potenciales en Buenos Aires</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Designar Supervisor para célula BA</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Adaptar materiales al contexto argentino</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(0,229,255,0.05);border-color:rgba(0,229,255,0.2);color:var(--c1);">Requisito: CDMX 6m + 6 líderes listos</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c3);">
+        <div class="ms-month" style="color:var(--c3);">Q2 — Año 2</div>
+        <div class="ms-label">Apertura Buenos Aires</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Lanzar célula BA: 6 México + 6 argentinos = 12 líderes iniciales</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Replicar funnel exacto de CDMX (sin modificaciones)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar CRM compartido con CDMX</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Primer Curso BA con 30+ inscritos</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Reportes semanales al Consejo CDMX</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(57,211,83,0.05);border-color:rgba(57,211,83,0.2);color:var(--c3);">KPI: 12 líderes · 30+ inscritos BA</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c5);">
+        <div class="ms-month" style="color:var(--c5);">Q3–Q4 — Año 2</div>
+        <div class="ms-label">Consolidar 2 Células</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>BA alcanza 15 líderes en M6 desde apertura</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Activar primer Consejo Regional MX–AR</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>COO ya full time operando ambas células</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Separar Director Clínico del CEO</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Iniciar mapeo de Bogotá / Santiago para Año 3</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(251,191,36,0.05);border-color:rgba(251,191,36,0.2);color:var(--c5);">KPI: 2 células · $816K/mes · $54K MRR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR 3 -->
+  <div id="yr-3" class="yr-content">
+    <div class="ms-grid">
+      <div class="ms-card" style="border-top-color:var(--c4);">
+        <div class="ms-month" style="color:var(--c4);">Bogotá</div>
+        <div class="ms-label">Célula Colombia</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>6 líderes fundadores certificados</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>60 alumnos potenciales identificados</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>12 meses incubación con mismo estándar</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Supervisor clínico asignado desde CDMX</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(168,85,247,0.05);border-color:rgba(168,85,247,0.2);color:var(--c4);">→ 15 líderes = célula formal</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c2);">
+        <div class="ms-month" style="color:var(--c2);">Santiago</div>
+        <div class="ms-label">Célula Chile</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>6 líderes fundadores certificados</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Adaptar precio a mercado local CLP</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Partner universitario local (opcional)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Mismo funnel, misma rúbrica</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(255,107,53,0.05);border-color:rgba(255,107,53,0.2);color:var(--c2);">→ 15 líderes = célula formal</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c3);">
+        <div class="ms-month" style="color:var(--c3);">Lima</div>
+        <div class="ms-label">Célula Perú</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>6 líderes fundadores certificados</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Hub andino — conexión con Bolivia/Ecuador futuro</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Encuentros en metaverso + presenciales</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Reporte mensual al Consejo Regional</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(57,211,83,0.05);border-color:rgba(57,211,83,0.2);color:var(--c3);">→ 15 líderes = célula formal</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c5),transparent)"></div>
+      <h3>Activación Consejo Regional LATAM</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="padding:12px;background:var(--s2);border-radius:8px;font-size:13px;color:var(--light);">
+          <strong style="color:white;">Composición:</strong><br>1 rep. por célula · Director Clínico · COO Regional · Investigación
+        </div>
+        <div style="padding:12px;background:var(--s2);border-radius:8px;font-size:13px;color:var(--light);">
+          <strong style="color:white;">Funciones:</strong><br>Aprobar nuevas aperturas · Custodiar estándar · Supervisar certificación
+        </div>
+      </div>
+      <div style="margin-top:10px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--c5);letter-spacing:2px;">
+        Fin Año 3: 5–6 células · $2M+/mes · Red LATAM activa
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR 4-5 -->
+  <div id="yr-4" class="yr-content">
+    <div class="g2">
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),transparent)"></div>
+        <h3>Expansión Secundaria por País</h3>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px;">Cada país puede abrir 3–5 células en ciudades secundarias. Solo si: 15 líderes + 100 alumnos + supervisión.</div>
+        <table class="tbl">
+          <thead><tr><th>País</th><th>Ciudad 1</th><th>Ciudades Siguientes</th></tr></thead>
+          <tbody>
+            <tr><td>🇲🇽 México</td><td>CDMX</td><td>GDL · MTY · QRO · PUE</td></tr>
+            <tr><td>🇦🇷 Argentina</td><td>Buenos Aires</td><td>Córdoba · Rosario · Mendoza</td></tr>
+            <tr><td>🇨🇴 Colombia</td><td>Bogotá</td><td>Medellín · Cali · Barranquilla</td></tr>
+            <tr><td>🇨🇱 Chile</td><td>Santiago</td><td>Valparaíso · Concepción</td></tr>
+            <tr class="total-row"><td>🇵🇪 Perú</td><td>Lima</td><td>Arequipa · Trujillo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--c6),transparent)"></div>
+        <h3>Métricas Objetivo Año 5</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:12px 16px;background:var(--s2);border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;">Células activas</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--c4);">15</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--s2);border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;">Ingreso mensual</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--c1);">$6.1M</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--s2);border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;">MRR membresías</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--c3);">$405K</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--s2);border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;">Miembros Selecto</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--c5);">675</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR 5-7 -->
+  <div id="yr-5" class="yr-content">
+    <div class="ms-grid">
+      <div class="ms-card" style="border-top-color:var(--c6);">
+        <div class="ms-month" style="color:var(--c6);">España</div>
+        <div class="ms-label">Entrada Europa</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Líder formado en LATAM → España (no CEO directo)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>1 célula piloto Madrid o Barcelona</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Mismo estándar · Misma rúbrica · Mismo Manual PSM</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Adaptar marco legal a UE</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(244,63,94,0.05);border-color:rgba(244,63,94,0.2);color:var(--c6);">Puente Europa hispanohablante</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c1);">
+        <div class="ms-month" style="color:var(--c1);">EEUU Hispano</div>
+        <div class="ms-label">Mercado Norteamérica</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Miami · Los Angeles · Nueva York (comunidad hispana)</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Líder formado hispanoamericano</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Precio adaptado a mercado USD</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Coordinación con célula más cercana</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(0,229,255,0.05);border-color:rgba(0,229,255,0.2);color:var(--c1);">Mayor ingreso por membresía en USD</div>
+      </div>
+      <div class="ms-card" style="border-top-color:var(--c3);">
+        <div class="ms-month" style="color:var(--c3);">Brasil / Portugal</div>
+        <div class="ms-label">Lusófono</div>
+        <div class="ms-tasks">
+          <div class="ms-task"><span class="ms-icon">⬡</span>Traducción Manual PSM al portugués</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>São Paulo como hub Brasil</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Lisboa como puente Europa-BR</div>
+          <div class="ms-task"><span class="ms-icon">⬡</span>Consejo Global multilingüe activado</div>
+        </div>
+        <div class="ms-kpi" style="background:rgba(57,211,83,0.05);border-color:rgba(57,211,83,0.2);color:var(--c3);">Expansión más grande por población</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:linear-gradient(90deg,var(--c4),var(--c1),var(--c3))"></div>
+      <h3>Año 7 — Infraestructura Global</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px;">
+        <div style="text-align:center;padding:16px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c1);line-height:1;">25+</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Células Globales</div></div>
+        <div style="text-align:center;padding:16px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c3);line-height:1;">$10M+</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">MXN/Mes</div></div>
+        <div style="text-align:center;padding:16px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c4);line-height:1;">15</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">Miembros Consejo</div></div>
+        <div style="text-align:center;padding:16px;background:var(--s2);border-radius:8px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--c5);line-height:1;">$120M</div><div style="font-size:10px;color:var(--light);margin-top:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;">MXN Anual</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CHECKLISTS
+════════════════════════════════════════════════ -->
+<div id="p-checklists" class="page">
+  <div class="sec-title">Checklists Operativos</div>
+  <div class="sec-sub">Paso a paso detallado por área · Marca cada acción completada · Basado en imágenes del Plan Maestro</div>
+
+  <style>
+  .cl-section-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .cl-tab {
+    padding: 7px 16px;
+    background: var(--s2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+  }
+  .cl-tab:hover { border-color: var(--b2); color: var(--text); }
+  .cl-tab.active { background: rgba(0,229,255,0.1); border-color: rgba(0,229,255,0.3); color: var(--c1); }
+  .cl-section { display:none; }
+  .cl-section.active { display:block; }
+
+  .cl-group { margin-bottom: 20px; }
+  .cl-group-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px;
+    color: white; margin-bottom: 12px; display:flex; align-items:center; gap:12px;
+  }
+  .cl-group-title .cg-line { flex:1; height:1px; background:var(--border); }
+
+  .cl-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px; margin-bottom: 6px;
+    background: var(--s2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer;
+    transition: all 0.2s; user-select: none;
+  }
+  .cl-item:hover { border-color: var(--b2); }
+  .cl-item.done { background: rgba(57,211,83,0.04); border-color: rgba(57,211,83,0.2); }
+  .cl-item.done .cl-check { background: var(--c3); border-color: var(--c3); }
+  .cl-item.done .cl-text { color: var(--muted); text-decoration: line-through; }
+  .cl-item.done .cl-check::after { content:'✓'; color: var(--bg); font-size:10px; font-weight:700; }
+
+  .cl-check {
+    width: 18px; height: 18px; border-radius: 4px;
+    border: 1.5px solid var(--muted); flex-shrink: 0; margin-top: 1px;
+    display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+  }
+
+  .cl-text { font-size: 13px; line-height: 1.5; flex:1; }
+  .cl-text strong { color: white; font-weight: 500; }
+  .cl-badge {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 10px;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 10px; flex-shrink:0;
+    margin-top: 2px;
+  }
+
+  .cl-progress-bar { height: 6px; background: var(--s3); border-radius: 6px; overflow:hidden; margin-bottom: 16px; }
+  .cl-progress-fill { height:100%; background: linear-gradient(90deg, var(--c1), var(--c3)); border-radius:6px; transition: width 0.4s ease; }
+  .cl-progress-txt { font-family:'Barlow Condensed',sans-serif; font-size:12px; color:var(--light); margin-bottom:6px; display:flex; justify-content:space-between; }
+  </style>
+
+  <!-- Section tabs -->
+  <div class="cl-section-tabs">
+    <div class="cl-tab active" onclick="showCL('funnel')">Funnel Completo</div>
+    <div class="cl-tab" onclick="showCL('celula')">Célula CDMX</div>
+    <div class="cl-tab" onclick="showCL('lideres')">Líderes</div>
+    <div class="cl-tab" onclick="showCL('reclutamiento')">Reclutamiento</div>
+    <div class="cl-tab" onclick="showCL('finanzas-cl')">Finanzas</div>
+    <div class="cl-tab" onclick="showCL('tech')">Tecnología</div>
+    <div class="cl-tab" onclick="showCL('expansion-cl')">Expansión</div>
+    <div class="cl-tab" onclick="showCL('gobierno')">Gobierno</div>
+  </div>
+
+  <!-- FUNNEL -->
+  <div id="cl-funnel" class="cl-section active">
+    <div class="cl-progress-txt"><span id="fn-pct-txt">0 / 20 completadas</span><span id="fn-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="fn-bar" style="width:0%"></div></div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c1);">01</span> CURSO <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Diseñar programa del curso</strong> — Temario, duración, módulos, materiales base del Manual PSM</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Fundación</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Fijar precio en $2,300 MXN</strong> — Validar con mercado local, no negociar hacia abajo sin justificación</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Precio</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Lanzar inscripciones</strong> — Formulario + pasarela de pago + confirmación automática por CRM</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">CRM</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Registro de participación</strong> — Cada sesión debe marcarse en CRM: asistencia, participación, notas</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">CRM</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c4);">02</span> TALLER <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Asignar facilitador por nodo</strong> — Cada micro-nodo (A, B, C) tiene su facilitador responsable de taller</div><span class="cl-badge" style="background:rgba(168,85,247,0.1);color:var(--c4);">Nodos</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Calendario de talleres</strong> — Programar 5 talleres simultáneos desde Mes 2. Registrar en calendario global</div><span class="cl-badge" style="background:rgba(168,85,247,0.1);color:var(--c4);">Agenda</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Grabación estructurada</strong> — Todo taller debe grabarse y archivarse en plataforma para revisión de calidad</div><span class="cl-badge" style="background:rgba(168,85,247,0.1);color:var(--c4);">Calidad</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Evaluación post-taller</strong> — Formulario de satisfacción + reporte de avance al COO dentro de 48h</div><span class="cl-badge" style="background:rgba(57,211,83,0.1);color:var(--c3);">COO</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c3);">03</span> ENCUENTRO CLÍNICO <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Configurar sala metaverso</strong> — Espacio virtual para encuentros simultáneos. Acceso restringido a participantes activos</div><span class="cl-badge" style="background:rgba(57,211,83,0.1);color:var(--c3);">Tech</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Formato del encuentro</strong> — Presentación de caso + supervisión grupal + comentarios clínicos. Duración estándar: 90 min</div><span class="cl-badge" style="background:rgba(57,211,83,0.1);color:var(--c3);">Clínico</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c5);">04</span> CERTIFICACIÓN <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Diseñar rúbrica de certificación</strong> — Criterios clínicos, éticos, de participación. No puede ser subjetiva. Director Clínico la firma.</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Estándar</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Fijar precio en $400 MXN</strong> — Pasarela de pago + emisión automática del certificado digital en CRM</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Precio</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Proceso de evaluación</strong> — Evaluación individual por Director Clínico + 1 líder senior. Aprobación = certificado. Reprobación = plan de mejora.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Filtro</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c2);">05</span> GRUPO SELECTO + MEMBRESÍA <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Activar membresía $600/mes</strong> — Cobro recurrente automático. Sin pago activo = suspensión de acceso a usuarios</div><span class="cl-badge" style="background:rgba(255,107,53,0.1);color:var(--c2);">MRR</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Criterios de acceso al Grupo Selecto</strong> — Certificado + 4–6 cert. debajo + membresía + Manual PSM firmado. Checklist físico por miembro.</div><span class="cl-badge" style="background:rgba(255,107,53,0.1);color:var(--c2);">Selecto</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Asignación de usuarios</strong> — Sistema CRM asigna automáticamente. Verificación clínica obligatoria antes de primer contacto con usuario</div><span class="cl-badge" style="background:rgba(255,107,53,0.1);color:var(--c2);">Usuarios</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fn')"><div class="cl-check"></div><div class="cl-text"><strong>Formación de nuevos líderes</strong> — Cada miembro Grupo Selecto asume mentoría de 1 candidato a líder. Reporta avance mensual al Consejo.</div><span class="cl-badge" style="background:rgba(168,85,247,0.1);color:var(--c4);">Fractal</span></div>
+    </div>
+  </div>
+
+  <!-- CÉLULA CDMX -->
+  <div id="cl-celula" class="cl-section">
+    <div class="cl-progress-txt"><span id="cel-pct-txt">0 / 18 completadas</span><span id="cel-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="cel-bar" style="width:0%"></div></div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c1);">MES 1</span> Fundación <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Definir los 15 líderes núcleo iniciales</strong> — Criterio: certificados, comprometidos, con red propia de 15+ colegas psicólogos</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Urgente</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Crear 3 micro-nodos (A, B, C)</strong> — 5 líderes cada uno. Asignar responsable operativo de nodo. Definir días/horario de encuentros</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Estructura</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Configurar CRM y canales Telegram</strong> — 1 canal por nodo + 1 canal general célula + canal líderes privado</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Tech</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Documentar Manual PSM v1.0</strong> — Estándar clínico, código ético, protocolo de casos, criterios certificación. Firmado por Director Clínico.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Crítico</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c4);">MES 2–3</span> Operación Inicial <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Ejecutar 5 talleres en paralelo</strong> — Uno por nodo + 2 generales. Registrar en CRM. Revisar grabaciones dentro de 72h</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Activar encuentros clínicos semanales</strong> — Formato estandarizado: presentación caso + supervisión + cierre con aprendizaje clínico</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Certificar primeros 20–30 participantes</strong> — Aplicar rúbrica real. Emitir certificados digitales en CRM. Notificar a comunidad.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Primer reporte operativo mensual</strong> — Formato: inscritos, asistencias, talleres ejecutados, certificados emitidos, MRR actual. Para CEO + Consejo.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c3);">MES 4–6</span> Consolidación <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Abrir Grupo Selecto formal</strong> — Verificar requisitos uno a uno: cert. + membresía + 4–6 cert. debajo + PSM firmado</div><span class="cl-badge" style="background:rgba(57,211,83,0.1);color:var(--c3);">Hito</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Activar Consejo Celular mensual</strong> — Agenda fija: revisión operativa + clínica + financiera + detección líderes emergentes</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Supervisión de calidad de encuentros</strong> — Director Clínico revisa grabaciones aleatorias mensualmente. Retroalimentación estructurada.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Activar fondo de reserva</strong> — CFO confirma que el 20% de ingresos se deposita en cuenta separada. Reporte mensual.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c5);">MES 7–12</span> Escala y Preparación <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Completar 15 líderes certificados</strong> — Revisión individual de cada uno: calidad clínica, compromiso, capacidad de replicar</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Meta Año 1</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Alcanzar 150 alumnos activos</strong> — Mínimo para que el modelo sea sano. Verificar que no son solo inscritos sino participantes reales</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Meta Año 1</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Identificar 3–5 líderes emergentes</strong> — Perfil: certificados con red propia + alto compromiso + 4+ personas debajo + dispuestos a transferirse</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cel')"><div class="cl-check"></div><div class="cl-text"><strong>Evaluación anual de líderes</strong> — Director Clínico evalúa a los 15 líderes individualmente. Resultados documentados. Plan de mejora si aplica.</div></div>
+    </div>
+  </div>
+
+  <!-- LÍDERES -->
+  <div id="cl-lideres" class="cl-section">
+    <div class="cl-progress-txt"><span id="lid-pct-txt">0 / 16 completadas</span><span id="lid-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="lid-bar" style="width:0%"></div></div>
+
+    <div style="padding:14px 18px;background:rgba(0,229,255,0.05);border:1px solid rgba(0,229,255,0.2);border-radius:10px;font-size:13px;margin-bottom:16px;">
+      <strong style="color:var(--c1);">Regla base (de las imágenes):</strong> Todos los futuros líderes deben: Cursar · Participar · Ejecutar taller · Ejecutar encuentro · Certificarse · Pagar membresía Grupo Selecto. No hay atajos.
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c1);">Requisitos</span> Certificación como Líder <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Completó el curso completo</strong> — Sin faltas mayores al 20%. Participación activa registrada en CRM.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Ejecutó al menos 1 taller</strong> — Como facilitador, no como participante. Retroalimentación positiva del nodo.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Ejecutó al menos 1 encuentro clínico</strong> — Presentó o supervisó un caso con calidad documentada por Dir. Clínico.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Obtuvo certificación oficial</strong> — Aprobó rúbrica. Certificado emitido y registrado en CRM.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Paga membresía Grupo Selecto $600/mes</strong> — Pago activo verificado. Sin excepciones.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Tiene 4–6 certificados debajo</strong> — Personas que él/ella reclutó, acompañó y certificó dentro del sistema.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Firmó el Manual PSM</strong> — Comprometido con el estándar clínico, ético y operativo de MotusDAO.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c3);">Responsabilidades</span> Del Líder Activo <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Traer 15 alumnos activos</strong> — Reclutamiento continuo de su red. Meta mínima de 15 activos bajo su mentored.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Ejecutar talleres de su nodo</strong> — Responsable de al menos 1 taller mensual. Registrado y evaluado.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Supervisar casos clínicos</strong> — Verificación clínica de usuarios asignados bajo su red.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Reportar mensualmente al COO</strong> — Formato estándar: alumnos activos, talleres ejecutados, certificados logrados, incidencias.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Formar 1 nuevo líder por año</strong> — Motor fractal. Sin esto, el sistema no escala. Documentar progreso del candidato a líder.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Asistir al Consejo Celular mensual</strong> — Obligatorio. Ausencia sin justificación = revisión de estatus de liderazgo.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Evaluación anual por Director Clínico</strong> — Mantener estándar clínico. Resultados documentados. Riesgo: baja del liderazgo si falla.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'lid')"><div class="cl-check"></div><div class="cl-text"><strong>Alerta si detecta desvío cultural</strong> — Reportar al Consejo cualquier práctica que contradiga el Manual PSM o el estándar clínico.</div></div>
+    </div>
+  </div>
+
+  <!-- RECLUTAMIENTO -->
+  <div id="cl-reclutamiento" class="cl-section">
+    <div class="cl-progress-txt"><span id="rec-pct-txt">0 / 14 completadas</span><span id="rec-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="rec-bar" style="width:0%"></div></div>
+
+    <div style="padding:14px 18px;background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.2);border-radius:10px;font-size:13px;margin-bottom:16px;color:var(--c5);">
+      <strong>Protocolo de 10 pasos (de las imágenes):</strong> Contacto directo → Invitación a Curso → Sesión informativa → Inscripción → Telegram → Participación activa → Taller → Encuentro → Certificación → Evaluación liderazgo
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c5);">Protocolo</span> Reclutamiento Externo <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>1. Contacto directo personalizado</strong> — LinkedIn, plataformas clínicas, referidos. Mensaje específico al perfil del psicólogo, no masivo.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>2. Invitación al Curso</strong> — No invitar directo a liderazgo. Siempre por Curso primero. Sin excepciones.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Regla Oro</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>3. Sesión informativa</strong> — 30–45 min. Presentar qué es MotusDAO, el funnel, los beneficios del Grupo Selecto, el compromiso requerido.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>4. Inscripción y pago</strong> — Formulario completo + pago $2,300. Confirmación automática por CRM. Dar acceso a plataforma.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>5. Alta en Telegram</strong> — Ingresar al canal del nodo correspondiente. Presentación en el grupo. Asignación de líder mentore.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>6. Seguimiento de participación activa</strong> — CRM registra asistencias, intervenciones, engagement. Contacto si hay ausencia de más de 2 sesiones.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>7. Invitar al Taller</strong> — Solo si completó el Curso. Asignar al taller de su nodo. No mezclar nodos sin justificación.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>8. Participar en Encuentro Clínico</strong> — Asistir como observador primero, luego como presentador de caso. Documentado en CRM.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>9. Proceso de Certificación</strong> — Notificar fecha, aplicar rúbrica, dar retroalimentación. Emitir certificado o dar plan de mejora.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')"><div class="cl-check"></div><div class="cl-text"><strong>10. Evaluación de liderazgo</strong> — Tras certificación: ¿tiene red propia? ¿compromiso de tiempo? ¿alinea con cultura MotusDAO?</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c6);">Alertas</span> Red Flags en Reclutamiento <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')" style="border-left:3px solid var(--c6);"><div class="cl-check"></div><div class="cl-text"><strong>Alguien quiere liderar rápido</strong> — Es señal de alerta. Redirigir al funnel completo. Si insiste, no es el perfil correcto.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Alerta</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')" style="border-left:3px solid var(--c6);"><div class="cl-check"></div><div class="cl-text"><strong>Quiere unirse sin pagar membresía</strong> — No hay excepciones. Membresía activa = acceso a Grupo Selecto. Sin membresía = solo alumno.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Alerta</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')" style="border-left:3px solid var(--c5);"><div class="cl-check"></div><div class="cl-text"><strong>Baja participación sin justificación</strong> — Contacto inmediato por líder mentore. Si persiste, salida del programa antes de certificación.</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Seguimiento</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'rec')" style="border-left:3px solid var(--c5);"><div class="cl-check"></div><div class="cl-text"><strong>Promete traer muchos "colegas" sin bases</strong> — Verificar que son contactos reales, no promesas. Solo contar inscritos reales en CRM.</div><span class="cl-badge" style="background:rgba(251,191,36,0.1);color:var(--c5);">Verificar</span></div>
+    </div>
+  </div>
+
+  <!-- FINANZAS CL -->
+  <div id="cl-finanzas-cl" class="cl-section">
+    <div class="cl-progress-txt"><span id="fin-pct-txt">0 / 14 completadas</span><span id="fin-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="fin-bar" style="width:0%"></div></div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c3);">CFO</span> Configuración Financiera Inicial <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Configurar pasarela de cobro cursos</strong> — $2,300 MXN. Pago único al inscribirse. Facturación automática si se requiere.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Configurar cobro de certificaciones</strong> — $400 MXN. Pago antes de aplicar rúbrica. Sin pago, no hay proceso.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Activar cobro recurrente membresía</strong> — $600/mes MRR. Cobro automático mensual. Baja automática si falla el pago.</div><span class="cl-badge" style="background:rgba(57,211,83,0.1);color:var(--c3);">MRR</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Crear cuenta separada fondo de reserva</strong> — 20% del ingreso mensual va aquí automáticamente. Solo CFO + CEO tienen acceso.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c5);">Control</span> Distribución y Reportes <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Configurar distribución automática 40/30/20/10</strong> — Infraestructura 40% · Líderes 30% · Reserva 20% · Dirección 10%</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Tabla de incentivos por líder</strong> — Pago proporcional: taller ejecutado + certificados logrados + usuarios activos. Fórmula documentada.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Dashboard financiero en tiempo real</strong> — MRR actual · Ingresos ciclo · Costos · Reserva · Utilidad. Acceso CEO + CFO.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Reporte mensual P&L al Consejo</strong> — Estado de resultados completo. Mínimo 5 días hábiles antes del Consejo Celular.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c1);">Escalamiento</span> Control Multi-Célula <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Contabilidad separada por célula</strong> — Cada célula tiene su P&L independiente. Consolidado mensual al CFO central.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Verificar punto de equilibrio mensual</strong> — Mínimo 80 alumnos activos. Si baja, alerta al COO y CEO inmediatamente.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Reserva cubre 6 meses de costos</strong> — Verificación trimestral. Meta: $1.2M en reserva para célula independiente.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Modelo fiscal mexicano</strong> — ISR + IVA. Contabilidad mensual. Declaraciones trimestrales. Asesor fiscal desde Mes 1.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'fin')"><div class="cl-check"></div><div class="cl-text"><strong>Estructura holding LATAM</strong> — Desde 3+ células: evaluar con abogado la estructura legal internacional (holding MX + subsidiarias).</div></div>
+    </div>
+  </div>
+
+  <!-- TECH -->
+  <div id="cl-tech" class="cl-section">
+    <div class="cl-progress-txt"><span id="tec-pct-txt">0 / 12 completadas</span><span id="tec-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="tec-bar" style="width:0%"></div></div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c1);">CRM Central</span> <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Implementar CRM central</strong> — Registro de cada persona: estado en funnel, asistencias, pagos, certificaciones, membresías. Un solo sistema para toda la red.</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Urgente M1</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Automatizar emisión de certificados</strong> — Al aprobar rúbrica → CRM emite certificado digital automáticamente con nombre, fecha, nivel.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Sistema de asignación de usuarios</strong> — CRM asigna automáticamente usuarios a miembros Selecto según disponibilidad y especialidad.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Dashboard operativo en tiempo real</strong> — Métricas clave visibles: alumnos activos, MRR, líderes, fondo reserva, estado por célula.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c4);">Plataformas</span> Comunicación y Encuentros <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Configurar canales Telegram estructurados</strong> — Canal general · Por nodo · Líderes privado · Cada célula su propio espacio</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Plataforma metaverso para encuentros</strong> — Salas por nodo, capacidad para encuentros simultáneos. Acceso restringido por membresía activa.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Calendario global unificado</strong> — Todos los encuentros, talleres y consejos en un solo calendario. Sincronizado con CRM. Recordatorios automáticos.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Sistema de grabación estructurada</strong> — Toda sesión se graba y archiva en plataforma. Nomenclatura estándar: ciudad-nodo-fecha-tipo.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c3);">Seguridad</span> Datos Clínicos <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Política de privacidad de casos clínicos</strong> — Datos de usuarios anonimizados en sistema. Solo miembros Selecto asignados tienen acceso.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Legal</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Backup mensual de datos</strong> — CRM + grabaciones + registros financieros. Almacenamiento en nube con acceso restringido.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Accesos por roles</strong> — CEO/CFO/CTO: acceso total. Líderes: solo su nodo. Alumnos: solo su perfil y materiales de curso.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'tec')"><div class="cl-check"></div><div class="cl-text"><strong>Plan de contingencia tecnológica</strong> — Protocolo si cae CRM o plataforma: comunicación por Telegram + rescheduling automático.</div></div>
+    </div>
+  </div>
+
+  <!-- EXPANSIÓN CL -->
+  <div id="cl-expansion-cl" class="cl-section">
+    <div class="cl-progress-txt"><span id="exp-pct-txt">0 / 12 completadas</span><span id="exp-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="exp-bar" style="width:0%"></div></div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c3);">Requisitos</span> Para Abrir Nueva Ciudad <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Ciudad origen estable 6 meses</strong> — Sin intervención del CEO. COO maneja operación autónomamente. MRR estable.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Requisito</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>6 líderes certificados disponibles</strong> — Dispuestos a transferirse o formar la nueva célula. Evaluados y aprobados por Director Clínico.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Requisito</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>60 alumnos potenciales identificados</strong> — Contactos reales en la ciudad destino. No promesas. Verificados por CMO o líderes locales.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Requisito</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Supervisor asignado</strong> — Persona con certificación de Director Clínico o equivalente. Viajes de supervisión mínimo mensual el primer año.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Requisito</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c5);">Proceso</span> Apertura de Célula <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Aprobación del Consejo Global/Regional</strong> — Presentar plan de apertura: líderes, alumnos potenciales, supervisor, presupuesto inicial.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Adaptar precios al mercado local</strong> — CFO valida equivalencia de precio en moneda local. Mantener margen operativo similar.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Replicar CRM y plataforma</strong> — CTO configura instancia local conectada al sistema global. Mismos dashboards, mismos reportes.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Primer Curso en nueva ciudad</strong> — Mínimo 30 inscritos para activar. COO y Supervisor presentes (o remotos) en primeras 4 semanas.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Reportes semanales primer mes</strong> — Nueva célula reporta al Consejo origen semanalmente durante los primeros 30 días.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c4);">Consejo Regional</span> Activación <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Formar Consejo Regional LATAM</strong> — Se activa al tener 5+ células. 1 rep. por célula + Director Clínico + COO Regional. Reunión mensual obligatoria.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Protocolo de control de calidad intercelular</strong> — Director Clínico Regional revisa muestras aleatorias de certificaciones de todas las células trimestralmente.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'exp')"><div class="cl-check"></div><div class="cl-text"><strong>Activar investigación multicéntrica</strong> — Con 5+ células, iniciar primer proyecto de investigación clínica colaborativa. Publicación anual.</div></div>
+    </div>
+  </div>
+
+  <!-- GOBIERNO -->
+  <div id="cl-gobierno" class="cl-section">
+    <div class="cl-progress-txt"><span id="gob-pct-txt">0 / 13 completadas</span><span id="gob-pct">0%</span></div>
+    <div class="cl-progress-bar"><div class="cl-progress-fill" id="gob-bar" style="width:0%"></div></div>
+
+    <div style="padding:14px 18px;background:rgba(244,63,94,0.05);border:1px solid rgba(244,63,94,0.2);border-radius:10px;font-size:13px;margin-bottom:16px;color:var(--c6);">
+      <strong>Reglas de Oro (de las imágenes):</strong> 1. Nadie lidera sin certificado · 2. Nadie recibe usuarios sin membresía activa · 3. No se abre célula sin mínimo 6 líderes fuertes · 4. No se replica sin co-líder validado · 5. Cultura &gt; velocidad
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c6);">Consejo Celular</span> Operación Mensual <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Agendar Consejo Celular el mismo día cada mes</strong> — Fecha fija, inamovible. Asistencia obligatoria de los 15 líderes. Mínimo 13 presentes para quórum.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Agenda estándar del Consejo</strong> — Bloque 1: Revisión operativa (COO) · Bloque 2: Revisión clínica (Dir. Clínico) · Bloque 3: Financiero (CFO) · Bloque 4: Detección líderes emergentes</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Acta de cada Consejo en CRM</strong> — Decisiones tomadas + compromisos individuales + seguimiento de acuerdos del mes anterior.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Criterios de expulsión y suspensión</strong> — Documentar en Manual PSM: qué conductas generan suspensión temporal, cuáles son expulsión definitiva.</div><span class="cl-badge" style="background:rgba(244,63,94,0.1);color:var(--c6);">Crítico</span></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c4);">Consejo Global</span> Activar en Fase 3+ <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Definir composición del Consejo Global</strong> — CEO + Director Clínico + COO + 1 rep. por célula. Máximo 15 miembros. Elección anual de representantes.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Manual del Consejo Global</strong> — Funciones, quórum, tipo de decisiones, frecuencia de reuniones, protocolo de voto. Documento firmado por todos.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Proceso de aprobación de nuevas células</strong> — Checklist de requisitos → Presentación → Voto del Consejo → Aprobación con mayoría calificada.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Protocolo de resolución de conflictos</strong> — Mediación primero, Consejo si persiste, expulsión si hay violación del Manual PSM.</div></div>
+    </div>
+
+    <div class="cl-group">
+      <div class="cl-group-title"><span style="color:var(--c1);">CEO</span> Transición Operativo → Institucional <div class="cg-line"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Delegar operación diaria a COO</strong> — Antes de Año 3. El CEO no debería estar resolviendo problemas operativos desde Fase LATAM.</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Año 2–3</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Separar Director Clínico del CEO</strong> — Desde Fase LATAM el Dir. Clínico debe ser una persona diferente al CEO para garantizar independencia clínica.</div><span class="cl-badge" style="background:rgba(0,229,255,0.1);color:var(--c1);">Año 2</span></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Establecer KPIs del CEO institucional</strong> — Células estables · Líderes formados · Estándar sostenido · Expansión aprobada · Alianzas globales.</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'gob')"><div class="cl-check"></div><div class="cl-text"><strong>Publicar informe anual de la federación</strong> — Desde Año 3: resumen clínico + operativo + financiero. Transparencia interna para todos los líderes.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showYear(n, btn) {
+  document.querySelectorAll('.yr-content').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.yr-btn').forEach(e => e.classList.remove('active'));
+  document.getElementById('yr-'+n).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showCL(id) {
+  document.querySelectorAll('.cl-section').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.cl-tab').forEach(e => e.classList.remove('active'));
+  document.getElementById('cl-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Checklist toggle
+const counts = { fn:20, cel:18, lid:16, rec:14, fin:14, tec:12, exp:12, gob:13 };
+
+function toggleCheck(el, prefix) {
+  el.classList.toggle('done');
+  updateProgress(prefix);
+}
+
+function updateProgress(prefix) {
+  const section = document.getElementById('cl-' + (prefix === 'fn' ? 'funnel' : prefix === 'cel' ? 'celula' : prefix === 'lid' ? 'lideres' : prefix === 'rec' ? 'reclutamiento' : prefix === 'fin' ? 'finanzas-cl' : prefix === 'tec' ? 'tech' : prefix === 'exp' ? 'expansion-cl' : 'gobierno'));
+  if (!section) return;
+  const done = section.querySelectorAll('.cl-item.done').length;
+  const total = section.querySelectorAll('.cl-item').length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const bar = document.getElementById(prefix + '-bar');
+  const txt = document.getElementById(prefix + '-pct-txt');
+  const pctEl = document.getElementById(prefix + '-pct');
+  if (bar) bar.style.width = pct + '%';
+  if (txt) txt.textContent = done + ' / ' + total + ' completadas';
+  if (pctEl) pctEl.textContent = pct + '%';
+}
+</script>
+
+<script>
+function show(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('p-' + page).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
